@@ -39,7 +39,20 @@ export interface Project {
 }
 
 export interface Dictionary {
-	blueprint: { headline: string[]; selectedWork: string; allProjects: string; figureCaption: string };
+	/** Wording of the Lab Notebook layout: page header, hand-written notes, home page. */
+	notebook: {
+		brand: string;
+		tagline: string;
+		fields: { section: string; book: string; date: string; page: string };
+		contents: string;
+		log: string;
+		selectedWork: string;
+		allProjects: string;
+		locationNote: string;
+		signed: string;
+		numbers: string;
+		sketch: { caption: string; steps: { title: string; detail: string; note: string }[] };
+	};
 	meta: {
 		description: string;
 	};

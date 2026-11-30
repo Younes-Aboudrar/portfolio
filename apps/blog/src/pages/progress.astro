@@ -1,55 +1,62 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Field from '../components/Field.astro';
+
+const goal = 1000000;
+const netWorth = 0;
+const percent = Math.min(100, Math.round((netWorth / goal) * 100));
 
 const milestones = [
-	{ label: 'Premier euro net', target: 0, current: 0, emoji: '🌱', done: false },
-	{ label: 'Filet de sécurité (3 mois de dépenses)', target: 10000, current: 0, emoji: '🛡️', done: false },
-	{ label: 'Première année à 6 chiffres', target: 100000, current: 0, emoji: '🚀', done: false },
-	{ label: 'Indépendance financière partielle', target: 250000, current: 0, emoji: '🏝️', done: false },
-	{ label: 'LE MILLION', target: 1000000, current: 0, emoji: '🏆', done: false }
+	{ label: 'Premier euro net', target: 0, current: 0, done: false },
+	{ label: 'Filet de sécurité (3 mois de dépenses)', target: 10000, current: 0, done: false },
+	{ label: 'Première année à 6 chiffres', target: 100000, current: 0, done: false },
+	{ label: 'Indépendance financière partielle', target: 250000, current: 0, done: false },
+	{ label: 'LE MILLION', target: goal, current: 0, done: false }
 ];
 ---
 
 <BaseLayout title="Progression — ablog" description="Suivi public de ma progression vers le million.">
-	<h1 class="text-3xl font-bold tracking-tight mb-2">Progression</h1>
-	<p class="text-zinc-600 dark:text-zinc-400 mb-10">
+	<Fragment slot="fields">
+		<Field label="Rubrique" value="Progression" wide />
+		<Field label="Carnet n°" value="2" />
+		<Field label="Étapes" value={`${milestones.filter((m) => m.done).length} / ${milestones.length}`} />
+	</Fragment>
+
+	<h1 class="nb-hand pt-10 text-[2.5rem] sm:text-6xl leading-[1.1] text-pen">Progression</h1>
+	<p class="mt-3 text-lg text-ink-2">
 		Suivi public, mis à jour régulièrement. Valeur nette en euros.
 	</p>
 
-	<div class="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 mb-8">
-		<p class="font-mono text-xs text-zinc-400 mb-2">VALEUR NETTE ACTUELLE</p>
-		<p class="text-4xl font-bold tracking-tight text-gradient-accent">0 €</p>
-		<div class="mt-4 h-2 rounded-full bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
-			<div class="h-full w-0 bg-emerald-500 transition-all" style="width: 0%"></div>
+	<div class="nb-taped max-w-xl mt-11 px-6 pt-8 pb-6">
+		<p class="nb-label">Valeur nette actuelle</p>
+		<p class="nb-hand mt-1 text-6xl leading-none text-pen">{netWorth.toLocaleString('fr-FR')} €</p>
+		<div class="nb-sketch mt-5 h-5 overflow-hidden" role="img" aria-label={`${percent} % de l'objectif`}>
+			<div class="h-full bg-pen" style={`width: ${percent}%`}></div>
 		</div>
-		<p class="font-mono text-xs text-zinc-400 mt-2">0% vers le million</p>
+		<p class="nb-hand mt-2 text-lg text-redpen">{percent} % vers le million</p>
 	</div>
 
-	<ol class="space-y-4">
+	<ol class="mt-10 border-b-[1.5px] border-ink-3">
 		{milestones.map((m, i) => (
-			<li class="flex items-center gap-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
-				<span class="text-2xl">{m.emoji}</span>
-				<div class="flex-1">
-					<p class="font-medium text-zinc-900 dark:text-zinc-100">{m.label}</p>
-					<p class="font-mono text-xs text-zinc-400">
+			<li class="grid grid-cols-[2rem_minmax(0,1fr)] sm:grid-cols-[2rem_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 py-4 border-t-[1.5px] border-ink-3">
+				<span
+					class:list={['nb-sketch mt-0.5 grid place-items-center w-6 h-6 text-pen', m.done && 'bg-marker']}
+					aria-hidden="true"
+				>{m.done && <span class="nb-hand text-lg leading-none">x</span>}</span>
+				<div>
+					<p class="font-bold leading-snug">{m.label}</p>
+					<p class="mt-0.5 font-mono text-[0.8rem] text-ink-3">
 						{m.current.toLocaleString('fr-FR')} / {m.target.toLocaleString('fr-FR')} €
 					</p>
 				</div>
-				<span
-					class:list={[
-						'font-mono text-xs px-2.5 py-1 rounded-full',
-						m.done
-							? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-							: 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
-					]}
-				>
-					{m.done ? '✔' : `étape ${i + 1}`}
-				</span>
+				<p class="nb-hand col-start-2 sm:col-start-3 text-lg leading-snug text-redpen">
+					{m.done ? 'fait' : `étape ${i + 1}`}
+				</p>
 			</li>
 		))}
 	</ol>
 
-	<p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-8">
-		// Ces chiffres sont réels. Ils seront mis à jour à chaque étape franchie.
+	<p class="nb-hand mt-8 text-lg leading-snug text-ink-2">
+		Ces chiffres sont réels. Ils seront mis à jour à chaque étape franchie.
 	</p>
 </BaseLayout>

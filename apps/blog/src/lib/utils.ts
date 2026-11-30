@@ -6,10 +6,11 @@ export function formatDate(date: Date, lang: 'fr' | 'en' = 'fr'): string {
 	}).format(date);
 }
 
-export function formatDateShort(date: Date): string {
-	return new Intl.DateTimeFormat('fr-FR', {
-		day: '2-digit',
-		month: '2-digit',
+/** Short date as written in the margin of the journal: "10 sept. 2026". */
+export function formatDateShort(date: Date, lang: 'fr' | 'en' = 'fr'): string {
+	return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'fr-FR', {
+		day: 'numeric',
+		month: 'short',
 		year: 'numeric'
 	}).format(date);
 }
@@ -30,4 +31,10 @@ export function uniqueTags(
 		}
 	}
 	return [...counts.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count);
+}
+
+/** Journal entries are numbered in the order they were written: the first post is entry 01. */
+export function entryNumbers(posts: { id: string; data: { pubDate: Date } }[]): Map<string, string> {
+	const ordered = [...posts].sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf());
+	return new Map(ordered.map((post, index) => [post.id, String(index + 1).padStart(2, '0')]));
 }

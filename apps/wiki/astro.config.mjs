@@ -39,8 +39,22 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Younes-Aboudrar' },
 				{ icon: 'rss', label: 'Blog', href: 'https://blog.aboudrar.dev' }
 			],
+			// Index tabs of the notebook, in reading order rather than alphabetical.
+			sidebar: [
+				{ label: 'Accueil', translations: { en: 'Home' }, link: '/' },
+				{ label: 'Guide', items: [{ autogenerate: { directory: 'guide' } }] },
+				{ label: 'Programmation', translations: { en: 'Programming' }, items: [{ autogenerate: { directory: 'programming' } }] },
+				{ label: 'Ingénierie', translations: { en: 'Engineering' }, items: [{ autogenerate: { directory: 'engineering' } }] },
+				{ label: 'Maths & Physique', translations: { en: 'Maths & Physics' }, items: [{ autogenerate: { directory: 'math-physics' } }] },
+				{ label: 'IA / ML', translations: { en: 'AI / ML' }, items: [{ autogenerate: { directory: 'ai-ml' } }] },
+				{ label: 'Outils & DevOps', translations: { en: 'Tools & DevOps' }, items: [{ autogenerate: { directory: 'tools-devops' } }] },
+				{ label: 'Logistique & Transport', translations: { en: 'Logistics & Freight' }, items: [{ autogenerate: { directory: 'logistics' } }] },
+				{ label: 'Finance & Mindset', items: [{ autogenerate: { directory: 'finance-mindset' } }] }
+			],
 			components: {
-				Footer: './src/components/Footer.astro'
+				Footer: './src/components/Footer.astro',
+				PageTitle: './src/components/PageTitle.astro',
+				Pagination: './src/components/Pagination.astro'
 			}
 		})
 	],

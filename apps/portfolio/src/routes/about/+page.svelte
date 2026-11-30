@@ -5,9 +5,7 @@
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 </script>
 
-<PageShell title={t().about.heading} description={t().about.body}>
+<PageShell title={t().about.heading} description={t().about.body} section={t().nav.about}>
 	<About headingLevel={1} />
-	<div class="pb-20">
-		<StatsBar />
-	</div>
+	<StatsBar />
 </PageShell>

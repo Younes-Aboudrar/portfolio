@@ -1,49 +1,40 @@
-/* Global base styles shared by every aboudrar.dev site. */
+/* Global base styles for the sites that own their whole page (portfolio, blog). */
 @layer base {
 	html {
 		scroll-behavior: smooth;
-		scroll-padding-top: 4rem;
+		scroll-padding-top: 5rem;
 	}
 
 	body {
-		@apply bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased;
+		background-color: var(--nb-paper);
+		color: var(--nb-ink);
+		font-family: var(--nb-font-sans);
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+
+	h1,
+	h2,
+	h3 {
+		line-height: 1.2;
+		text-wrap: balance;
 	}
 
 	::selection {
-		@apply bg-emerald-500/20 text-emerald-900 dark:text-emerald-100;
-	}
-}
-
-@layer utilities {
-	.text-gradient {
-		@apply bg-clip-text text-transparent bg-gradient-to-r from-zinc-900 to-zinc-500 dark:from-zinc-100 dark:to-zinc-500;
+		background: var(--nb-marker);
+		color: var(--nb-ink);
 	}
 
-	.text-gradient-accent {
-		@apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-emerald-300 dark:from-emerald-400 dark:to-emerald-200;
+	:focus-visible {
+		outline: 2px solid var(--nb-red);
+		outline-offset: 3px;
 	}
-}
-
-/* Scroll-reveal. `.js` is added by an inline script in <head> (see app.html). */
-.js [data-reveal] {
-	opacity: 0;
-	transform: translateY(24px);
-}
-.js [data-reveal].is-visible {
-	opacity: 1;
-	transform: translateY(0);
-	transition:
-		opacity 0.7s ease,
-		transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
-	}
-	.js [data-reveal] {
-		opacity: 1;
-		transform: none;
 	}
 	*,
 	*::before,

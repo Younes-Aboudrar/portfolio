@@ -1,23 +1,60 @@
 <script lang="ts">
-  import { hasImage } from '#lib/images.ts';
-  import { t } from '#lib/i18n/i18n.svelte.ts';
-  import { ArrowUpRight } from '@lucide/svelte';
-  import type { Project } from '#lib/i18n/types.ts';
-  let { project, compact = false }: { project: Project; compact?: boolean } = $props();
-  let photoError = $state(false);
+	import { hasImage } from '#lib/images.ts';
+	import { t } from '#lib/i18n/i18n.svelte.ts';
+	import type { Project } from '#lib/i18n/types.ts';
+
+	let {
+		project,
+		compact = false,
+		taped = false,
+		tilt = 0
+	}: {
+		project: Project;
+		compact?: boolean;
+		/** Home page: a sheet taped onto the page. Elsewhere: a ruled entry. */
+		taped?: boolean;
+		tilt?: number;
+	} = $props();
+
+	let photoError = $state(false);
+	const tilts = ['nb-tilt-l', 'nb-tilt-r', 'nb-tilt-s'];
+	const showImage = $derived(!compact && !!project.image && hasImage(project.image) && !photoError);
 </script>
-<a href="/projects/{project.slug}" class="group grid sm:grid-cols-[1fr_2.1fr] gap-5 sm:gap-8 p-6 sm:p-8 min-w-0 h-full border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-blue-500 dark:hover:border-blue-400 transition-colors rounded-md">
-  <div class="min-w-0">
-    <p class="text-xs font-mono text-blue-700 dark:text-blue-300 mb-3">{project.context}</p>
-    <p class="text-xs text-slate-500 dark:text-zinc-500">{project.status}</p>
-    {#if !compact && project.image && hasImage(project.image) && !photoError}
-      <img src="/{project.image}" alt="" loading="lazy" onerror={() => (photoError = true)} class="w-full aspect-video object-cover mt-4 rounded-sm" />
-    {/if}
-  </div>
-  <div class="min-w-0">
-    <div class="flex items-start justify-between gap-4 mb-3"><h3 class="text-xl sm:text-2xl font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{project.title}</h3><ArrowUpRight class="size-5 shrink-0 text-blue-600 dark:text-blue-400" /></div>
-    <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed mb-5">{project.tagline}</p>
-    <div class="flex flex-wrap gap-x-4 gap-y-2 mb-5">{#each project.tech.slice(0, 4) as tech}<span class="font-mono text-[11px] text-slate-500 dark:text-zinc-500">{tech}</span>{/each}</div>
-    <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 dark:text-blue-300">{t().projects.viewDetails}<ArrowUpRight class="size-3.5" /></span>
-  </div>
-</a>
+
+{#if taped}
+	<a
+		href="/projects/{project.slug}"
+		class="nb-taped {tilt % 2 === 1 ? 'nb-taped-one' : ''} {tilts[tilt % tilts.length]} group flex flex-col h-full min-w-0 px-5 pt-7 pb-5 text-ink"
+	>
+		<p class="nb-hand text-pen text-lg leading-snug">{project.context}</p>
+		<h3 class="mt-1.5 text-[1.35rem] font-bold leading-tight group-hover:text-pen">{project.title}</h3>
+		<p class="mt-2 mb-4 text-[0.95rem] leading-relaxed text-ink-2">{project.tagline}</p>
+		<ul class="nb-terms mt-auto pt-2.5 border-t border-dashed border-ink-3 font-mono text-[0.8rem] lowercase">
+			{#each project.tech.slice(0, 6) as tech}<li>{tech}</li>{/each}
+		</ul>
+		<p class="nb-hand mt-2.5 text-lg leading-snug text-redpen">{project.status}</p>
+	</a>
+{:else}
+	<a
+		href="/projects/{project.slug}"
+		class="group grid sm:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] gap-x-10 gap-y-2 min-w-0 py-7 border-t-[1.5px] border-ink-3 text-ink"
+	>
+		<div class="min-w-0">
+			<p class="nb-hand text-pen text-lg leading-snug">{project.context}</p>
+			<p class="nb-hand mt-1 text-[1.05rem] leading-snug text-redpen">{project.status}</p>
+			{#if showImage}
+				<img src="/{project.image}" alt="" loading="lazy" onerror={() => (photoError = true)} class="nb-sheet w-full aspect-video object-cover mt-4 p-1.5" />
+			{/if}
+		</div>
+		<div class="min-w-0">
+			<h3 class="text-xl sm:text-2xl font-bold leading-tight group-hover:text-pen">{project.title}</h3>
+			<p class="mt-2 text-[0.95rem] leading-relaxed text-ink-2">{project.tagline}</p>
+			<ul class="nb-terms mt-3 font-mono text-[0.8rem] lowercase text-ink-2">
+				{#each project.tech.slice(0, 5) as tech}<li>{tech}</li>{/each}
+			</ul>
+			<p class="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-pen group-hover:text-redpen">
+				{t().projects.viewDetails}<span class="nb-arrow" aria-hidden="true"></span>
+			</p>
+		</div>
+	</a>
+{/if}

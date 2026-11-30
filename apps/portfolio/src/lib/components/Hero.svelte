@@ -1,30 +1,47 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/i18n.svelte.ts';
-  import { contact } from '#lib/contact.ts';
-  import { ArrowUpRight, MapPin } from '@lucide/svelte';
+	import { t } from '#lib/i18n/i18n.svelte.ts';
+	import { contact } from '#lib/contact.ts';
+
+	// Each pen box sits slightly differently, as if drawn one after the other.
+	const tilts = ['nb-tilt-l', 'nb-tilt-r', 'nb-tilt-s', 'nb-tilt-r'];
 </script>
 
-<section id="intro" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-20 pb-12">
-  <div class="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-12 items-center">
-    <div class="min-w-0">
-      <p class="blueprint-kicker text-blue-700 dark:text-blue-300 mb-6 max-w-md leading-relaxed">{t().hero.headline}</p>
-      <h1 class="text-[2.8rem] sm:text-6xl xl:text-[4.3rem] font-extrabold leading-[1.06] tracking-[-.055em] mb-6">
-        {#each t().blueprint.headline as line, i}<span class="block" class:text-blue-600={i === 1} class:dark:text-blue-400={i === 1}>{line}</span>{/each}
-      </h1>
-      <p class="text-base sm:text-lg text-slate-600 dark:text-zinc-400 leading-relaxed max-w-lg mb-8">{t().hero.mission}</p>
-      <div class="flex flex-wrap items-center gap-3">
-        <a href="/projects" class="inline-flex items-center justify-center gap-3 px-5 py-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white dark:bg-blue-300 dark:hover:bg-blue-200 dark:text-zinc-950 text-sm font-semibold transition-colors">{t().blueprint.allProjects}<ArrowUpRight class="size-4" /></a>
-        <a href="/contact" class="inline-flex items-center justify-center px-5 py-3 rounded-md border border-slate-300 dark:border-zinc-700 hover:border-blue-600 dark:hover:border-blue-400 text-sm font-semibold transition-colors">{t().hero.ctaContact}</a>
-      </div>
-    </div>
-    <figure class="blueprint-sheet relative min-w-0 border border-slate-200 dark:border-zinc-800">
-      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200 dark:border-zinc-800 font-mono text-[10px] tracking-widest text-blue-700 dark:text-blue-300" aria-hidden="true"><span>YA / ENGINEERING</span><span>01 — 02</span></div>
-      <div class="py-8 sm:py-12 px-2"><img class="blueprint-drawing w-full" src="/brand/blueprint-motor.webp" width="1536" height="1024" alt="" fetchpriority="high" /></div>
-      <figcaption class="px-5 py-3 border-t border-slate-200 dark:border-zinc-800 font-mono text-[10px] text-slate-600 dark:text-zinc-400">{t().blueprint.figureCaption}</figcaption>
-    </figure>
-  </div>
-  <div class="grid md:grid-cols-[1fr_1.4fr] gap-5 mt-12 pt-6 border-t border-slate-200 dark:border-zinc-800">
-    <div><p class="text-xs font-mono font-medium text-blue-700 dark:text-blue-300 mb-2">{t().hero.badge}</p><p class="flex items-center gap-2 text-xs text-slate-500 dark:text-zinc-500"><MapPin class="size-3.5" />{contact.location}</p></div>
-    <p class="text-sm leading-relaxed text-slate-600 dark:text-zinc-400">{t().hero.objective}</p>
-  </div>
+<section id="intro" class="grid lg:grid-cols-[1.05fr_1fr] gap-x-16 gap-y-12 items-start pt-11 pb-4" aria-labelledby="hero-title">
+	<div class="min-w-0">
+		<h1 id="hero-title" class="nb-hand text-pen text-[2.9rem] sm:text-6xl lg:text-[3.5rem] xl:text-[4rem] leading-[1.05]">{contact.displayName}</h1>
+		<p class="mt-3.5 text-xl sm:text-[1.35rem] font-bold leading-snug">{t().hero.headline}</p>
+		<p class="mt-2.5 max-w-xl text-lg leading-relaxed text-ink-2">{t().hero.mission}</p>
+		<p class="mt-5 max-w-xl text-lg leading-loose"><mark class="nb-mark">{t().hero.badge}</mark></p>
+		<p class="mt-2 max-w-xl text-[0.95rem] leading-relaxed text-ink-2">{t().hero.objective}</p>
+		<div class="flex flex-wrap items-center gap-x-6 gap-y-4 mt-7">
+			<a href="/contact" class="nb-cta nb-sketch">{t().hero.ctaContact}</a>
+			<a href="/projects" class="nb-link text-[1.05rem] font-bold">{t().notebook.allProjects}</a>
+			<p class="nb-hand inline-flex items-center gap-2 text-lg text-redpen -rotate-2">
+				<span class="nb-arrow nb-arrow-left" aria-hidden="true"></span>{t().notebook.locationNote}
+			</p>
+		</div>
+	</div>
+
+	<figure class="min-w-0 pt-1" aria-labelledby="sketch-caption">
+		<p class="nb-hand text-pen text-[1.7rem] leading-tight text-center mb-5">{t().notebook.tagline}</p>
+		<ol>
+			{#each t().notebook.sketch.steps as step, i}
+				<li>
+					{#if i > 0}
+						<div class="grid grid-cols-[minmax(0,18rem)_4.75rem] justify-center gap-x-4" aria-hidden="true">
+							<span class="nb-arrow nb-arrow-down mx-auto my-3.5 text-pen text-[1.5rem]"></span>
+						</div>
+					{/if}
+					<div class="grid grid-cols-[minmax(0,18rem)_4.75rem] items-center justify-center gap-x-4">
+						<div class="nb-sketch bg-card px-4 py-2.5 {tilts[i % tilts.length]}">
+							<p class="nb-hand text-pen text-[1.3rem] leading-tight">{step.title}</p>
+							<p class="mt-0.5 text-[0.82rem] leading-snug text-ink-2">{step.detail}</p>
+						</div>
+						<p class="nb-hand text-redpen text-xl leading-tight">{step.note}</p>
+					</div>
+				</li>
+			{/each}
+		</ol>
+		<figcaption id="sketch-caption" class="nb-hand text-ink-2 text-lg text-center mt-5">{t().notebook.sketch.caption}</figcaption>
+	</figure>
 </section>

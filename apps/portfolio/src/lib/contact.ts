@@ -3,6 +3,8 @@ const phoneDigits = phone.replace(/\D/g, '');
 
 export const contact = {
 	name: 'Younes ABOUDRAR',
+	displayName: 'Younes Aboudrar',
+	signature: 'Y. Aboudrar',
 	title: 'Élève ingénieur en génie électrique et systèmes numériques',
 	email: 'younes@aboudrar.dev',
 	phone,

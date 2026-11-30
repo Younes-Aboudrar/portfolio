@@ -4,6 +4,6 @@
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 </script>
 
-<PageShell title={t().projects.heading} description={t().projects.subheading}>
+<PageShell title={t().projects.heading} description={t().projects.subheading} section={t().nav.projects}>
 	<ProjectGrid headingLevel={1} />
 </PageShell>

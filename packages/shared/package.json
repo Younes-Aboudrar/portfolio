@@ -4,10 +4,17 @@
 	"private": true,
 	"type": "module",
 	"exports": {
+		"./fonts.css": "./src/fonts.css",
 		"./tokens.css": "./src/tokens.css",
+		"./notebook.css": "./src/notebook.css",
 		"./base.css": "./src/base.css"
 	},
 	"files": [
 		"src"
-	]
+	],
+	"dependencies": {
+		"@fontsource-variable/atkinson-hyperlegible-mono": "^5.3.0",
+		"@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
+		"@fontsource/architects-daughter": "^5.3.0"
+	}
 }

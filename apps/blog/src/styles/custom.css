@@ -1,62 +1,168 @@
+@import '@aboudrar/shared/fonts.css';
 @import 'tailwindcss';
 @import '@aboudrar/shared/tokens.css';
+@import '@aboudrar/shared/notebook.css';
 @import '@aboudrar/shared/base.css';
 
-/* Blog-wide tweaks on top of the shared identity */
-.site-title::before {
-	content: '>_ ';
-	color: var(--color-accent);
-}
+/* Lab Notebook — the blog is the journal: dated entries written on the page. */
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 0.2s;
 }
 
-/* Content typography for rendered markdown */
+/* Rendered Markdown of an entry. */
 .prose {
-	line-height: 1.8;
 	font-size: 1.0625rem;
+	line-height: 1.75;
+	color: var(--nb-ink);
+}
+.prose > :first-child {
+	margin-top: 0;
+}
+.prose h2,
+.prose h3 {
+	scroll-margin-top: 5rem;
+	font-weight: 700;
+	line-height: 1.5;
+	text-decoration: underline wavy var(--nb-red);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.32em;
 }
 .prose h2 {
-	@apply text-2xl font-bold mt-10 mb-4 tracking-tight text-zinc-900 dark:text-zinc-100;
-	scroll-margin-top: 5rem;
+	margin: 2.5rem 0 1rem;
+	font-size: 1.5rem;
 }
 .prose h3 {
-	@apply text-xl font-semibold mt-8 mb-3 text-zinc-900 dark:text-zinc-100;
-	scroll-margin-top: 5rem;
+	margin: 2.1rem 0 0.8rem;
+	font-size: 1.25rem;
 }
 .prose p {
-	@apply my-4 text-zinc-700 dark:text-zinc-300;
+	margin: 1rem 0;
 }
 .prose a {
-	@apply text-emerald-700 dark:text-emerald-400 underline underline-offset-4 decoration-emerald-500/40 hover:decoration-emerald-500;
+	color: var(--nb-pen);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.prose a:hover {
+	color: var(--nb-red);
+}
+.prose strong {
+	font-weight: 700;
 }
 .prose ul,
 .prose ol {
-	@apply my-4 pl-6 space-y-2 text-zinc-700 dark:text-zinc-300;
+	margin: 1rem 0;
+	padding-left: 1.5rem;
 }
 .prose ul {
-	@apply list-disc marker:text-emerald-500;
+	list-style: disc;
 }
 .prose ol {
-	@apply list-decimal marker:text-emerald-500;
+	list-style: decimal;
 }
+.prose li {
+	margin: 0.5rem 0;
+}
+.prose li::marker {
+	color: var(--nb-pen);
+}
+
+/* A quotation is copied out by hand. */
 .prose blockquote {
-	@apply border-l-4 border-emerald-500 pl-4 my-6 italic text-zinc-500 dark:text-zinc-400;
+	margin: 1.5rem 0;
+	padding: 0 0 0 2.25rem;
+	position: relative;
+	font-family: var(--nb-font-hand);
+	font-size: 1.2rem;
+	line-height: 1.55;
+	color: var(--nb-pen);
 }
+.prose blockquote::before {
+	content: '“';
+	position: absolute;
+	left: 0;
+	top: -0.35rem;
+	font-size: 2.6rem;
+	line-height: 1;
+	color: var(--nb-red);
+}
+
 .prose code {
-	@apply font-mono text-[0.875em] px-1.5 py-0.5 rounded bg-zinc-100 text-emerald-700 dark:bg-zinc-800 dark:text-emerald-300;
+	padding: 0.1em 0.35em;
+	background: var(--nb-grid);
+	font-family: var(--nb-font-mono);
+	font-size: 0.875em;
 }
+
+/* Code is a printout laid on the page. */
 .prose pre {
-	@apply my-6 p-4 rounded-xl bg-zinc-900 dark:bg-black overflow-x-auto border border-zinc-800;
+	margin: 1.75rem 0;
+	padding: 1rem 1.15rem;
+	overflow-x: auto;
+	background: var(--nb-card) !important;
+	box-shadow:
+		0 1px 2px var(--nb-shadow),
+		0 10px 18px -12px var(--nb-shadow);
+	font-size: 0.875rem;
+	line-height: 1.7;
 }
 .prose pre code {
-	@apply bg-transparent p-0 text-zinc-100 text-[0.875rem];
+	padding: 0;
+	background: transparent;
+	font-size: inherit;
 }
+.dark .prose pre,
+.dark .prose pre span {
+	color: var(--shiki-dark) !important;
+}
+
 .prose img {
-	@apply rounded-xl my-6;
+	margin: 1.75rem 0;
+	padding: 0.4rem;
+	background: var(--nb-card);
+	box-shadow:
+		0 1px 2px var(--nb-shadow),
+		0 10px 18px -12px var(--nb-shadow);
 }
 .prose hr {
-	@apply my-8 border-zinc-200 dark:border-zinc-800;
+	margin: 2.25rem 0;
+	border: 0;
+	border-top: 1.5px dashed var(--nb-ink-3);
+}
+
+/* Tables are ruled by hand: a firm line under the header, dashes between rows. */
+.prose table {
+	display: block;
+	max-width: 100%;
+	margin: 1.75rem 0;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.92rem;
+	line-height: 1.5;
+}
+.prose th {
+	padding: 0.4rem 0.9rem 0.5rem 0;
+	border-bottom: 1.5px solid var(--nb-ink);
+	font-family: var(--nb-font-mono);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-align: left;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.prose td {
+	min-width: 9rem;
+	padding: 0.65rem 0.9rem 0.65rem 0;
+	border-bottom: 1px dashed var(--nb-ink-3);
+	vertical-align: top;
+}
+.prose td:first-child {
+	font-weight: 700;
+}
+.prose tr:last-child td {
+	border-bottom: 0;
 }

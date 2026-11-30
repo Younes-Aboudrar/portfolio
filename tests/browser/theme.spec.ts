@@ -7,12 +7,12 @@ for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
     await page.goto(portfolio);
     await expect(page.locator('html')).toHaveCSS('color-scheme', scheme);
-    await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'dark' ? 'rgb(9, 19, 37)' : 'rgb(251, 252, 255)');
+    await expect(page.locator('body')).toHaveCSS('background-color', scheme === 'dark' ? 'rgb(22, 24, 27)' : 'rgb(253, 253, 251)');
     const other = scheme === 'dark' ? 'light' : 'dark';
     await page.getByRole('button', { name: `Switch to ${other} mode` }).filter({ visible: true }).click();
     await page.goto(`${portfolio}/contact`);
     await expect(page.locator('html')).toHaveCSS('color-scheme', other);
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', other === 'dark' ? '#091325' : '#fbfcff');
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', other === 'dark' ? '#16181b' : '#fdfdfb');
     await page.reload();
     await expect(page.locator('html')).toHaveCSS('color-scheme', other);
     await expect(page.getByRole('button', { name: `Switch to ${scheme} mode` }).filter({ visible: true })).toHaveAttribute('aria-pressed', String(other === 'dark'));
@@ -31,8 +31,10 @@ for (const scheme of ['light', 'dark'] as const) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} ${language}`).toBe(true);
         await expect(page.locator('h1')).toHaveCount(1);
         if (path === '/') {
-          await expect(page.locator('.blueprint-drawing')).toBeVisible();
-          expect(await page.locator('.blueprint-drawing').evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
+          // The hero sketch: four hand-drawn steps, all visible on a narrow screen.
+          await expect(page.locator('#intro figure')).toBeVisible();
+          await expect(page.locator('#intro figure li')).toHaveCount(4);
+          await expect(page.locator('#intro figcaption')).toBeVisible();
         }
       }
     }

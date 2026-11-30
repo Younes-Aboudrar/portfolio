@@ -1,40 +1,410 @@
-/* abwiki — Starlight theme: emerald accent + Inter/JetBrains Mono, matching
-   the aboudrar.dev family identity. Light & dark overrides for Starlight's
-   `--sl-*` design tokens. */
+/*
+ * abwiki — Lab Notebook theme for Starlight.
+ * The wiki is the third book of the family: reference notes, filed under index tabs.
+ *
+ * Tailwind is loaded without its reset (preflight): Starlight relies on the
+ * browser defaults for lists and tables, and the reset removed their bullets.
+ */
+@layer starlight, theme, components, utilities;
 
-@import 'tailwindcss';
+@import '@aboudrar/shared/fonts.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 @import '@aboudrar/shared/tokens.css';
+@import '@aboudrar/shared/notebook.css';
+
+/* Starlight marks the theme with `data-theme` on <html>. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* Dark (default) */
-:root {
-	--sl-font: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	--sl-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+/* Starlight's palette, mapped onto the notebook tokens (which switch with the theme). */
+:root,
+::backdrop {
+	--sl-font: 'Atkinson Hyperlegible Next Variable';
+	--sl-font-mono: 'Atkinson Hyperlegible Mono Variable';
 
-	--sl-color-accent-low: hsl(160, 84%, 8%);
-	--sl-color-accent: hsl(160, 84%, 55%);
-	--sl-color-accent-high: hsl(160, 84%, 84%);
-	--sl-color-text-accent: var(--sl-color-accent-high);
-	--sl-color-text-invert: var(--sl-color-accent-low);
+	--sl-color-white: var(--nb-ink);
+	--sl-color-gray-1: var(--nb-ink);
+	--sl-color-gray-2: var(--nb-ink-2);
+	--sl-color-gray-3: var(--nb-ink-3);
+	--sl-color-gray-4: var(--nb-ink-3);
+	--sl-color-gray-5: var(--nb-grid-strong);
+	--sl-color-gray-6: var(--nb-grid);
+	--sl-color-gray-7: var(--nb-card);
+	--sl-color-black: var(--nb-paper);
+
+	--sl-color-accent-low: var(--nb-marker);
+	--sl-color-accent: var(--nb-pen);
+	--sl-color-accent-high: var(--nb-pen);
+
+	--sl-color-text: var(--nb-ink);
+	--sl-color-text-accent: var(--nb-pen);
+	--sl-color-text-invert: var(--nb-paper);
+	--sl-color-bg: var(--nb-paper);
+	--sl-color-bg-nav: var(--nb-paper);
+	--sl-color-bg-sidebar: var(--nb-paper);
+	--sl-color-bg-inline-code: var(--nb-grid);
+	--sl-color-bg-accent: var(--nb-pen);
+	--sl-color-hairline-light: var(--nb-grid-strong);
+	--sl-color-hairline: var(--nb-grid-strong);
+	--sl-color-hairline-shade: var(--nb-ink);
+
+	--sl-nav-height: 4rem;
+	--sl-line-height: 1.7;
 }
 
-/* Light */
-:root[data-theme='light'] {
-	--sl-color-accent-high: hsl(160, 70%, 25%);
-	--sl-color-accent: hsl(160, 84%, 36%);
-	--sl-color-accent-low: hsl(160, 84%, 92%);
-	--sl-color-text-accent: var(--sl-color-accent);
-	--sl-color-text-invert: var(--sl-color-accent-low);
+::selection {
+	background: var(--nb-marker);
+	color: var(--nb-ink);
+}
+:focus-visible {
+	outline: 2px solid var(--nb-red);
+	outline-offset: 3px;
 }
 
-/* Brand tweaks */
+/* ---------- Frame ---------- */
+
+.header {
+	border-bottom-width: 1.5px;
+}
+
 .site-title {
-	font-family: var(--sl-font-mono);
+	gap: 0.45rem;
+	font-size: 1.05rem;
 	font-weight: 700;
-	letter-spacing: -0.01em;
+	color: var(--nb-ink);
+}
+.site-title:hover {
+	color: var(--nb-pen);
+}
+@media (min-width: 50rem) {
+	.site-title::after {
+		font-weight: 400;
+		color: var(--nb-ink-3);
+		content: '— carnet de notes';
+	}
+	:lang(en) .site-title::after {
+		content: '— notebook';
+	}
 }
 
-.site-title::before {
-	content: '>_ ';
-	color: var(--sl-color-accent);
+/* Search box: a printed field. */
+site-search button[data-open-modal] {
+	border-radius: 0;
+}
+@media (min-width: 50rem) {
+	site-search button[data-open-modal] {
+		border: 1.5px solid var(--nb-ink);
+		background: var(--nb-card);
+		color: var(--nb-ink-3);
+	}
+	site-search button[data-open-modal]:hover {
+		border-color: var(--nb-pen);
+		color: var(--nb-ink);
+	}
+	site-search button[data-open-modal] kbd {
+		border-radius: 0;
+		background: var(--nb-grid);
+		font-family: var(--nb-font-mono);
+	}
+}
+
+/* Phone menu button: a printed square, like the buttons of the other two sites. */
+starlight-menu-button button {
+	border: 1.5px solid var(--nb-ink);
+	border-radius: 0;
+	background-color: var(--nb-paper);
+	box-shadow: none;
+	color: var(--nb-ink);
+}
+starlight-menu-button button[aria-expanded='true'] {
+	background-color: var(--nb-ink);
+	box-shadow: none;
+	color: var(--nb-paper);
+}
+
+/* The reading pane is the quad-ruled page; the index and the outline stay plain. */
+.main-pane {
+	min-height: calc(100vh - var(--sl-nav-height));
+	background-color: var(--nb-paper);
+	background-image:
+		linear-gradient(var(--nb-grid-strong) 1px, transparent 1px),
+		linear-gradient(90deg, var(--nb-grid-strong) 1px, transparent 1px),
+		linear-gradient(var(--nb-grid) 1px, transparent 1px),
+		linear-gradient(90deg, var(--nb-grid) 1px, transparent 1px);
+	background-size:
+		100px 100px,
+		100px 100px,
+		20px 20px,
+		20px 20px;
+}
+.content-panel + .content-panel {
+	border-top: 0;
+	padding-top: 0.5rem;
+}
+
+@media (min-width: 50rem) {
+	.sidebar-pane {
+		border-inline-end-width: 1.5px;
+	}
+}
+
+/* ---------- Index (sidebar): categories are tabs, the open note is marked by hand ---------- */
+
+.sidebar-content .top-level > li > details > summary,
+.sidebar-content .top-level > li > a {
+	border: 1.5px solid var(--nb-ink);
+	border-radius: 0;
+	padding: 0.5rem 0.7rem;
+	background: var(--nb-card);
+	color: var(--nb-ink);
+}
+.sidebar-content .top-level > li > details:has([aria-current='page']) > summary {
+	border-color: var(--nb-pen);
+}
+.sidebar-content .top-level > li > details:has([aria-current='page']) > summary .large {
+	color: var(--nb-pen);
+}
+.sidebar-content .top-level > li > details > ul {
+	margin-top: 0.4rem;
+}
+.sidebar-content a {
+	border-radius: 0;
+}
+.sidebar-content a:hover {
+	color: var(--nb-pen);
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+	background: transparent;
+	color: var(--nb-red);
+	font-family: var(--nb-font-hand);
+	font-size: 1.1rem;
+	font-weight: 400;
+}
+.sidebar-content .top-level > li > a[aria-current='page'] {
+	border-color: var(--nb-red);
+	background: var(--nb-card);
+}
+.sidebar-content ul ul a[aria-current='page']::before {
+	content: '';
+	display: inline-block;
+	width: 1.3em;
+	height: 0.65em;
+	margin-inline-end: 0.4em;
+	background: currentColor;
+	-webkit-mask: var(--nb-arrow) center / contain no-repeat;
+	mask: var(--nb-arrow) center / contain no-repeat;
+}
+
+/* ---------- Outline (table of contents) ---------- */
+
+starlight-toc h2,
+mobile-starlight-toc .toggle {
+	font-family: var(--nb-font-hand);
+}
+mobile-starlight-toc .toggle {
+	border: 1.5px solid var(--nb-ink);
+	border-radius: 0;
+	background-color: var(--nb-card);
+}
+starlight-toc h2 {
+	font-size: 1.35rem;
+	font-weight: 400;
+	color: var(--nb-pen);
+}
+starlight-toc a {
+	color: var(--nb-ink-2);
+}
+starlight-toc a:hover {
+	color: var(--nb-pen);
+}
+starlight-toc a[aria-current='true'] {
+	color: var(--nb-ink);
+	font-weight: 700;
+}
+starlight-toc a[aria-current='true'] span {
+	padding: 0 0.25em;
+	background: var(--nb-marker);
+}
+
+/* ---------- Note content ---------- */
+
+.sl-markdown-content h2,
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
+	font-weight: 700;
+	color: var(--nb-ink);
+}
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+	line-height: 1.5;
+	text-decoration: underline wavy var(--nb-red);
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.32em;
+}
+.sl-markdown-content h2 {
+	font-size: 1.5rem;
+}
+.sl-markdown-content h3 {
+	font-size: 1.25rem;
+}
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+	color: var(--nb-red);
+}
+.sl-markdown-content li::marker {
+	color: var(--nb-pen);
+}
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+	border-radius: 0;
+	padding: 0.1em 0.35em;
+}
+.sl-markdown-content hr:not(:where(.not-content *)) {
+	border: 0;
+	border-top: 1.5px dashed var(--nb-ink-3);
+}
+
+/* A quotation is copied out by hand. */
+.sl-markdown-content blockquote:not(:where(.not-content *)) {
+	position: relative;
+	border: 0;
+	padding-inline-start: 2.25rem;
+	font-family: var(--nb-font-hand);
+	font-size: 1.2rem;
+	line-height: 1.55;
+	color: var(--nb-pen);
+}
+.sl-markdown-content blockquote:not(:where(.not-content *))::before {
+	content: '“';
+	position: absolute;
+	inset-inline-start: 0;
+	top: -0.35rem;
+	font-size: 2.6rem;
+	line-height: 1;
+	color: var(--nb-red);
+}
+
+/* Tables are ruled by hand: a firm line under the header, dashes between rows. */
+.sl-markdown-content table:not(:where(.not-content *)) {
+	font-size: 0.95rem;
+}
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+	border-bottom: 1px dashed var(--nb-ink-3);
+	padding: 0.6rem 0.9rem 0.6rem 0;
+}
+.sl-markdown-content th:not(:where(.not-content *)) {
+	border-bottom: 1.5px solid var(--nb-ink);
+	font-family: var(--nb-font-mono);
+	font-size: 0.78rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--nb-ink);
+}
+.sl-markdown-content tr:last-child td:not(:where(.not-content *)) {
+	border-bottom: 0;
+}
+.sl-markdown-content tr:nth-child(2n):not(:where(.not-content *)) {
+	background-color: transparent;
+}
+
+/* Code is a printout taped onto the page. */
+.expressive-code {
+	position: relative;
+	margin-top: 1.9rem !important;
+	box-shadow:
+		0 1px 2px var(--nb-shadow),
+		0 10px 18px -12px var(--nb-shadow);
+
+	--ec-brdCol: transparent;
+	--ec-brdRad: 0px;
+	--ec-codeBg: var(--nb-card);
+	--ec-frm-edBg: var(--nb-card);
+	--ec-frm-trmBg: var(--nb-card);
+	--ec-frm-edActTabBg: var(--nb-card);
+	--ec-frm-edTabBarBg: var(--nb-card);
+	--ec-frm-trmTtbBg: var(--nb-card);
+	--ec-frm-edTabBarBrdBtmCol: var(--nb-grid-strong);
+	--ec-frm-trmTtbBrdBtmCol: var(--nb-grid-strong);
+	--ec-frm-edActTabIndTopCol: var(--nb-pen);
+	--ec-codePadBlk: 1rem;
+	--ec-codePadInl: 1.15rem;
+}
+.expressive-code::before,
+.expressive-code::after {
+	content: '';
+	position: absolute;
+	z-index: 1;
+	top: -11px;
+	width: 88px;
+	max-width: 30%;
+	height: 24px;
+	background: var(--nb-tape);
+	pointer-events: none;
+}
+.expressive-code::before {
+	left: 24px;
+	transform: rotate(-4deg);
+}
+.expressive-code::after {
+	right: 22px;
+	transform: rotate(4deg);
+}
+
+/* Asides: boxes drawn with the pen (blue for notes and tips, red for warnings). */
+.starlight-aside {
+	border: 2px solid var(--nb-pen);
+	border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+	padding: 0.9rem 1.25rem 1rem;
+	background: var(--nb-card);
+	color: var(--nb-ink);
+	--sl-color-asides-text-accent: var(--nb-pen);
+}
+.starlight-aside--caution,
+.starlight-aside--danger {
+	border-color: var(--nb-red);
+	--sl-color-asides-text-accent: var(--nb-red);
+}
+.starlight-aside__title {
+	font-family: var(--nb-font-hand);
+	font-size: 1.3rem;
+	font-weight: 400;
+}
+
+/* ---------- Home page: the index cards of the notebook ---------- */
+
+.nb-index-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+	gap: 1.25rem 1.5rem;
+	margin-block: 1.5rem;
+}
+.nb-index-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	padding: 1rem 1.15rem 1.05rem;
+	border: 1.5px solid var(--nb-ink);
+	background-color: var(--nb-card);
+	color: var(--nb-ink);
+	text-decoration: none;
+}
+.nb-index-card:hover {
+	border-color: var(--nb-pen);
+}
+.nb-index-card:hover .nb-index-card-title {
+	color: var(--nb-pen);
+}
+.nb-index-card-title {
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+.nb-index-card-text {
+	font-size: 0.92rem;
+	line-height: 1.5;
+	color: var(--nb-ink-2);
 }

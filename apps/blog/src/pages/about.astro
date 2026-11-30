@@ -1,12 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Field from '../components/Field.astro';
 ---
 
 <BaseLayout title="À propos — ablog" description="Qui écrit ce blog et pourquoi.">
-	<h1 class="text-3xl font-bold tracking-tight mb-2">À propos</h1>
-	<p class="text-zinc-600 dark:text-zinc-400 mb-10">Qui je suis, et pourquoi ce blog.</p>
+	<Fragment slot="fields">
+		<Field label="Rubrique" value="À propos" wide />
+		<Field label="Carnet n°" value="2" />
+		<Field label="Auteur" value="Y. Aboudrar" />
+	</Fragment>
 
-	<div class="prose">
+	<h1 class="nb-hand pt-10 text-[2.5rem] sm:text-6xl leading-[1.1] text-pen">À propos</h1>
+	<p class="mt-3 text-lg text-ink-2">Qui je suis, et pourquoi ce blog.</p>
+
+	<div class="prose max-w-2xl mt-9">
 		<p>
 			Je m'appelle <strong>Younes Aboudrar</strong>, ingénieur en automatisation
 			industrielle et développeur. Je vis en France. Ce blog est mon journal de

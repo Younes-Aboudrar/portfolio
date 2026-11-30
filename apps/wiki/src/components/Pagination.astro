@@ -1,0 +1,92 @@
+---
+// Previous / next note. A category overview is named after its category,
+// because "Overview" alone does not say which one.
+const { dir, pagination, sidebar } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+
+type Entry = (typeof sidebar)[number];
+const holds = (entry: Entry, href: string): boolean =>
+	entry.type === 'link' ? entry.href === href : entry.entries.some((child) => holds(child, href));
+const overviewLabels = ["Vue d'ensemble", 'Overview'];
+const titleOf = (link: { label: string; href: string }) => {
+	if (!overviewLabels.includes(link.label)) return link.label;
+	const group = sidebar.find((entry) => entry.type === 'group' && holds(entry, link.href));
+	return group ? group.label : link.label;
+};
+---
+
+<div class="pagination-links print:hidden" dir={dir}>
+	{
+		prev && (
+			<a href={prev.href} rel="prev">
+				<span class="nb-arrow nb-arrow-left" aria-hidden="true" />
+				<span>
+					{Astro.locals.t('page.previousLink')}
+					<br />
+					<span class="link-title">{titleOf(prev)}</span>
+				</span>
+			</a>
+		)
+	}
+	{
+		next && (
+			<a href={next.href} rel="next">
+				<span class="nb-arrow" aria-hidden="true" />
+				<span>
+					{Astro.locals.t('page.nextLink')}
+					<br />
+					<span class="link-title">{titleOf(next)}</span>
+				</span>
+			</a>
+		)
+	}
+</div>
+
+<style>
+	.pagination-links {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+		gap: 1.25rem;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0.75rem;
+		width: 100%;
+		padding: 1rem 1.15rem;
+		background: var(--nb-card);
+		box-shadow:
+			0 1px 2px var(--nb-shadow),
+			0 10px 18px -12px var(--nb-shadow);
+		color: var(--nb-ink-3);
+		font-size: var(--sl-text-sm);
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	[rel='next'] {
+		flex-direction: row-reverse;
+		justify-content: end;
+		text-align: end;
+	}
+	[dir='rtl'] .nb-arrow {
+		transform: scaleX(-1);
+	}
+	[dir='rtl'] .nb-arrow-left {
+		transform: none;
+	}
+	.nb-arrow {
+		color: var(--nb-pen);
+		font-size: 1.15rem;
+	}
+	.link-title {
+		font-family: var(--nb-font-hand);
+		font-size: 1.35rem;
+		line-height: 1.25;
+		color: var(--nb-pen);
+	}
+	a:hover .link-title,
+	a:hover .nb-arrow {
+		color: var(--nb-red);
+	}
+</style>

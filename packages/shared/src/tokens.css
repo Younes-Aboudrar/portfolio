@@ -1,52 +1,89 @@
 /*
- * Design tokens shared across the aboudrar.dev family of sites
- * (portfolio, wiki, blog). Imported via:
+ * Lab Notebook — design tokens shared by the aboudrar.dev family of sites
+ * (portfolio, blog, wiki). Import order in an application stylesheet:
  *
+ *   @import '@aboudrar/shared/fonts.css';
  *   @import 'tailwindcss';
  *   @import '@aboudrar/shared/tokens.css';
+ *   @import '@aboudrar/shared/notebook.css';
  *   @import '@aboudrar/shared/base.css';
  *
- * Token names become Tailwind utilities automatically:
- *   bg-accent / text-accent / border-accent / bg-terminal ...
+ * Raw values live in `--nb-*` custom properties, so plain CSS can use them.
+ * The `@theme` blocks expose them as Tailwind utilities: bg-paper, bg-card,
+ * text-ink, text-ink-2, text-pen, text-redpen, bg-marker, border-rule,
+ * font-hand … Dark mode swaps the raw values, so components do not need
+ * `dark:` variants for colour.
  */
 
-/* Class-based dark mode: add `.dark` on <html> to opt in */
+/* Class-based dark mode: `.dark` on <html>. The wiki redefines this for Starlight. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+	color-scheme: light;
+
+	--nb-paper: #fdfdfb; /* the page */
+	--nb-card: #ffffff; /* taped-in sheets and index cards */
+	--nb-grid: #e2eaf2; /* 5 mm quad ruling */
+	--nb-grid-strong: #cbd9e7; /* 25 mm ruling and hairlines */
+	--nb-ink: #1e1f22; /* printed text */
+	--nb-ink-2: #46494e;
+	--nb-ink-3: #5f6267;
+	--nb-pen: #1f3f9a; /* blue ballpoint: handwriting and links */
+	--nb-red: #c23a2c; /* red pen: annotations */
+	--nb-marker: #ffe88a; /* highlighter */
+	--nb-tape: rgb(235 222 170 / 0.75);
+	--nb-shadow: rgb(30 31 34 / 0.16);
+
+	--nb-font-sans:
+		'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+		Arial, sans-serif;
+	--nb-font-mono:
+		'Atkinson Hyperlegible Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas,
+		'Liberation Mono', monospace;
+	--nb-font-hand: 'Architects Daughter', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+
+	/* Hand-drawn arrow, used as a mask so it takes the current text colour. */
+	--nb-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 20' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 11C10 9.2 22 12.4 36 10'/%3E%3Cpath d='M28 4.5c3 2.3 6 4.1 9 5.5-3 2-5.5 4-8 6.5'/%3E%3C/svg%3E");
+}
+
+:root.dark,
+:root[data-theme='dark'] {
+	color-scheme: dark;
+
+	--nb-paper: #16181b;
+	--nb-card: #1f2226;
+	--nb-grid: #202429;
+	--nb-grid-strong: #2a3036;
+	--nb-ink: #e7e5df;
+	--nb-ink-2: #bab8b2;
+	--nb-ink-3: #9d9b95;
+	--nb-pen: #a3bcff;
+	--nb-red: #ff8e80;
+	--nb-marker: #5a4c10;
+	--nb-tape: rgb(190 175 115 / 0.32);
+	--nb-shadow: rgb(0 0 0 / 0.5);
+}
+
+/* Only the notebook palette is available: no leftover default colours. */
 @theme {
-	--font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-	--font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+	--color-*: initial;
+	--color-white: #ffffff;
+	--color-black: #000000;
+}
 
-	/* Emerald accent family */
-	--color-accent: var(--color-emerald-500);
-	--color-accent-hover: var(--color-emerald-400);
-	--color-accent-strong: var(--color-emerald-600);
-	--color-accent-soft: var(--color-emerald-50);
+@theme inline {
+	--color-paper: var(--nb-paper);
+	--color-card: var(--nb-card);
+	--color-grid: var(--nb-grid);
+	--color-rule: var(--nb-grid-strong);
+	--color-ink: var(--nb-ink);
+	--color-ink-2: var(--nb-ink-2);
+	--color-ink-3: var(--nb-ink-3);
+	--color-pen: var(--nb-pen);
+	--color-redpen: var(--nb-red);
+	--color-marker: var(--nb-marker);
 
-	/* Terminal / dev surfaces */
-	--color-terminal: #0d1117;
-	--color-terminal-header: #161b22;
-	--color-terminal-border: #21262d;
-
-	/* Motion */
-	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-	--animate-fade-up: fade-up 0.6s var(--ease-out-expo) both;
-	--animate-blink: blink 1.1s steps(2, start) infinite;
-
-	@keyframes fade-up {
-		from {
-			opacity: 0;
-			transform: translateY(12px);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0);
-		}
-	}
-
-	@keyframes blink {
-		to {
-			visibility: hidden;
-		}
-	}
+	--font-sans: var(--nb-font-sans);
+	--font-mono: var(--nb-font-mono);
+	--font-hand: var(--nb-font-hand);
 }

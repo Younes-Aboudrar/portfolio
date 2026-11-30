@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Languages } from '@lucide/svelte';
 	import { getLocale, setLocale } from '#lib/i18n/i18n.svelte.ts';
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 
@@ -10,8 +9,7 @@
 	type="button"
 	onclick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
 	aria-label="Switch language"
-	class="inline-flex items-center gap-1.5 px-2.5 h-9 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm font-medium font-mono text-slate-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+	class="nb-btn w-11 px-0 font-mono"
 >
-	<Languages class="w-4 h-4" />
 	{t().misc.langName}
 </button>

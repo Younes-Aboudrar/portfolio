@@ -1,6 +1,9 @@
 ---
 title: Ingénierie
 description: Automatisation industrielle, TIA Portal, énergie, systèmes embarqués.
+sidebar:
+  label: "Vue d'ensemble"
+  order: 0
 ---
 
 Toutes mes notes d'ingénierie : automatisation, efficacité énergétique, systèmes

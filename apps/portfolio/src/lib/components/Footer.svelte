@@ -2,128 +2,61 @@
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 	import { contact } from '#lib/contact.ts';
 	import siteStatus from '#lib/site-status.json';
-	import BrandIcon from './BrandIcon.svelte';
-	import { ArrowUp, Mail, Phone, BookOpen, FileText } from '@lucide/svelte';
 </script>
 
-<footer class="border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 pt-16 pb-8">
-	<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="grid md:grid-cols-3 gap-10 mb-12">
+<footer class="border-t-[1.5px] border-ink bg-paper">
+	<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-7">
+		<div class="grid gap-x-12 gap-y-9 md:grid-cols-[1.3fr_1fr_1.2fr]">
 			<div>
-				<div class="flex items-center gap-2 font-bold tracking-tight mb-3">
-
-					<span class="text-slate-900 dark:text-white">Younes Aboudrar</span>
-				</div>
-				<p class="text-sm text-slate-500 dark:text-zinc-500 font-mono leading-relaxed">
-					{contact.location}
+				<p class="flex items-end gap-3">
+					<span class="nb-label pb-1">{t().notebook.signed}</span>
+					<span class="nb-hand text-pen text-2xl leading-tight border-b-[1.5px] border-ink-3 pl-1 pr-6">{contact.signature}</span>
 				</p>
-				<p class="text-sm text-slate-500 dark:text-zinc-500 mt-2">
-					{t().footer.tagline}
-				</p>
+				<p class="mt-4 text-sm text-ink-2">{t().footer.tagline}</p>
+				<p class="mt-1 text-sm text-ink-3">{contact.location}</p>
 			</div>
 
-			<div>
-				<h3 class="text-sm font-semibold text-slate-900 dark:text-zinc-100 mb-4 uppercase tracking-wider">
-					{t().home.heading}
-				</h3>
-				<ul class="space-y-2.5">
-					<li>
-						<a href="/" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-							{t().nav.home}
-						</a>
-					</li>
-					<li>
-						<a href="/projects" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-							{t().nav.projects}
-						</a>
-					</li>
-					<li>
-						<a href="/contact" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-							{t().nav.contact}
-						</a>
-					</li>
-					<li>
-						<a href="/now" class="text-sm text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-							{t().nav.now}
-						</a>
-					</li>
+			<nav aria-labelledby="footer-explore">
+				<h2 id="footer-explore" class="nb-label mb-3">{t().home.heading}</h2>
+				<ul class="space-y-1.5 text-[0.95rem]">
+					<li><a href="/" class="text-ink hover:text-pen">{t().nav.home}</a></li>
+					<li><a href="/projects" class="text-ink hover:text-pen">{t().nav.projects}</a></li>
+					<li><a href="/contact" class="text-ink hover:text-pen">{t().nav.contact}</a></li>
+					<li><a href="/now" class="text-ink hover:text-pen">{t().nav.now}</a></li>
 					{#if siteStatus.wiki}
 						<li>
-							<a href={contact.wiki} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-								<BookOpen class="w-4 h-4" />
-								{t().nav.wiki}
+							<a href={contact.wiki} target="_blank" rel="noopener noreferrer" class="nb-link inline-flex items-center gap-1">
+								{t().nav.wiki}<span class="nb-arrow nb-arrow-out text-[0.7em]" aria-hidden="true"></span>
 							</a>
 						</li>
 					{/if}
 					{#if siteStatus.blog}
 						<li>
-							<a href={contact.blog} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-								<FileText class="w-4 h-4" />
-								{t().nav.blog}
+							<a href={contact.blog} target="_blank" rel="noopener noreferrer" class="nb-link inline-flex items-center gap-1">
+								{t().nav.blog}<span class="nb-arrow nb-arrow-out text-[0.7em]" aria-hidden="true"></span>
 							</a>
 						</li>
 					{/if}
 				</ul>
-			</div>
+			</nav>
 
 			<div>
-				<h3 class="text-sm font-semibold text-slate-900 dark:text-zinc-100 mb-4 uppercase tracking-wider">
-					{t().contact.socials}
-				</h3>
-				<div class="flex items-center gap-3">
-					<a
-						href="https://github.com/{contact.github}"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="GitHub"
-						class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-800 transition-colors"
-					>
-						<BrandIcon name="github" className="w-5 h-5" />
-					</a>
-					<a
-						href="https://linkedin.com/in/{contact.linkedin}"
-						target="_blank"
-						rel="noopener noreferrer"
-						aria-label="LinkedIn"
-						class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-800 transition-colors"
-					>
-						<BrandIcon name="linkedin" className="w-5 h-5" />
-					</a>
-					<a
-						href="mailto:{contact.email}"
-						aria-label="Email"
-						class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-300 dark:hover:border-blue-800 transition-colors"
-					>
-						<Mail class="w-5 h-5" />
-					</a>
-				</div>
-				<a
-					href="mailto:{contact.email}"
-					class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400"
-				>
-					{contact.email}
-				</a>
-				<a href={contact.phoneHref} class="mt-3 flex w-fit items-center gap-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
-					<Phone class="w-4 h-4 shrink-0" />
-					{contact.phone}
-				</a>
+				<h2 class="nb-label mb-3">{t().contact.socials}</h2>
+				<ul class="space-y-1.5 text-[0.95rem]">
+					<li><a href="mailto:{contact.email}" class="nb-link">{contact.email}</a></li>
+					<li><a href={contact.phoneHref} class="nb-link">{contact.phone}</a></li>
+					<li class="flex flex-wrap gap-x-4">
+						<a href="https://github.com/{contact.github}" target="_blank" rel="noopener noreferrer" class="nb-link">GitHub</a>
+						<a href="https://linkedin.com/in/{contact.linkedin}" target="_blank" rel="noopener noreferrer" class="nb-link">LinkedIn</a>
+					</li>
+				</ul>
 			</div>
 		</div>
 
-		<div
-			class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200 dark:border-zinc-800"
-		>
-			<div class="text-sm text-slate-500 dark:text-zinc-500 text-center sm:text-left">
-				<p>© {new Date().getFullYear()} {contact.name}.</p>
-				<p class="mt-1">{t().footer.madeWith}</p>
-			</div>
-
-			<a
-				href="#top"
-				aria-label={t().footer.backToTop}
-				class="flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 hover:bg-blue-100 dark:bg-zinc-900 dark:hover:bg-blue-900/40 text-slate-600 hover:text-blue-600 dark:text-zinc-400 dark:hover:text-blue-400 transition-colors"
-			>
-				<ArrowUp class="w-5 h-5" />
+		<div class="flex flex-wrap items-center justify-between gap-4 mt-9 pt-5 border-t border-rule">
+			<p class="text-sm text-ink-3">© {new Date().getFullYear()} {contact.name}. {t().footer.madeWith}</p>
+			<a href="#top" aria-label={t().footer.backToTop} class="nb-btn w-11 px-0">
+				<span class="nb-arrow nb-arrow-up" aria-hidden="true"></span>
 			</a>
 		</div>
 	</div>
