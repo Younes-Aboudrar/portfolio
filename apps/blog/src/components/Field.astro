@@ -1,0 +1,15 @@
+---
+// One printed field of the notebook page header, with its handwritten value.
+interface Props {
+	label: string;
+	value?: string | number;
+	/** On a phone, take the whole line. */
+	wide?: boolean;
+}
+const { label, value, wide = false } = Astro.props;
+---
+
+<div class:list={['nb-field', wide && 'nb-field-wide']}>
+	<dt class="nb-field-label">{label}</dt>
+	<dd class="nb-field-value"><slot>{value}</slot></dd>
+</div>

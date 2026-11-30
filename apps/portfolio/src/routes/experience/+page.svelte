@@ -4,7 +4,7 @@
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 </script>
 
-<PageShell title={t().experience.heading} description={t().about.body2}>
+<PageShell title={t().experience.heading} description={t().about.body2} section={t().nav.experience}>
 	<ExperienceCard headingLevel={1} />
 	<ExperienceCard group="extracurricular" />
 </PageShell>

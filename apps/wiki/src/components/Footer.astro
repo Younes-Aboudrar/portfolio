@@ -1,9 +1,17 @@
 ---
 import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
 const year = new Date().getFullYear();
+const french = Astro.locals.starlightRoute.lang.startsWith('fr');
 ---
+
 <DefaultFooter />
-<p class="mt-6 text-sm">
-	© {year} Younes Aboudrar — <a href="https://younes.aboudrar.dev">portfolio</a> ·
-	<a href="https://blog.aboudrar.dev">blog</a>
-</p>
+<div class="not-content flex flex-wrap items-end justify-between gap-x-10 gap-y-4 mt-10 pt-5 border-t-[1.5px] border-ink-3">
+	<p class="flex items-end gap-3 m-0">
+		<span class="nb-label pb-1">{french ? 'Signé' : 'Signed'}</span>
+		<a href="https://younes.aboudrar.dev" class="nb-hand text-pen hover:text-redpen text-2xl leading-tight no-underline border-b-[1.5px] border-ink-3 pl-1 pr-6">Y. Aboudrar</a>
+	</p>
+	<p class="m-0 text-sm text-ink-3">
+		© {year} Younes Aboudrar — <a href="https://younes.aboudrar.dev" class="nb-link">portfolio</a> ·
+		<a href="https://blog.aboudrar.dev" class="nb-link">blog</a>
+	</p>
+</div>

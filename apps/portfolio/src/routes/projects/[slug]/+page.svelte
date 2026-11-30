@@ -1,14 +1,9 @@
 <script lang="ts">
 	import { hasImage } from '#lib/images.ts';
-	import Seo from '#lib/components/Seo.svelte';
 	import { page } from '$app/state';
 	import { t } from '#lib/i18n/i18n.svelte.ts';
-	import Navbar from '#lib/components/Navbar.svelte';
-	import Footer from '#lib/components/Footer.svelte';
+	import PageShell from '#lib/components/PageShell.svelte';
 	import ProjectCard from '#lib/components/ProjectCard.svelte';
-	import Reveal from '#lib/components/Reveal.svelte';
-	import BrandIcon from '#lib/components/BrandIcon.svelte';
-	import { ArrowLeft, ArrowUpRight, Calendar, Lightbulb, Wrench, Target } from '@lucide/svelte';
 
 	let slug = $derived(page.params.slug);
 	let project = $derived(t().projects.items.find((item) => item.slug === slug));
@@ -22,187 +17,102 @@
 	);
 </script>
 
-<Seo title={project?.title ?? '404'} description={project?.tagline ?? t().meta.description} type="article" />
+<PageShell
+	title={project?.title ?? '404'}
+	description={project?.tagline ?? t().meta.description}
+	section={category?.title ?? t().nav.projects}
+	type="article"
+	narrow
+>
+	{#if project}
+		{@const links = project.links ?? {}}
+		{@const hasLinks = Boolean(links.github || links.demo)}
 
-{#if project}
-	{@const links = project.links ?? {}}
-	{@const hasLinks = Boolean(links.github || links.demo)}
+		<div class="pt-9">
+			<a href={'/projects/' + project.category} class="nb-link inline-flex items-center gap-2 text-[0.95rem] font-semibold">
+				<span class="nb-arrow nb-arrow-left" aria-hidden="true"></span>
+				{t().projects.backToProjects}
+			</a>
 
-	<div class="min-h-screen flex flex-col pt-20" id="top">
-		<Navbar />
+			<header class="mt-6">
+				<p class="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+					<a href={'/projects/' + project.category} class="nb-link text-[0.95rem] font-semibold">{category?.title}</a>
+					<span class="nb-hand text-xl leading-snug text-redpen">{project.status}</span>
+					<span class="font-mono text-sm text-ink-3">{project.date}</span>
+				</p>
 
-		<main class="flex-grow w-full">
-			<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16">
-				<a
-					href={'/projects/' + project.category}
-					class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors mb-8"
-				>
-					<ArrowLeft class="w-4 h-4" />
-					{t().projects.backToProjects}
-				</a>
+				<h1 class="nb-hand mt-3 text-[2.1rem] sm:text-5xl leading-[1.12] text-pen break-words">{project.title}</h1>
+				<p class="mt-4 font-bold">{project.context}</p>
+				<p class="mt-2 text-xl leading-relaxed text-ink-2">{project.tagline}</p>
 
-				<header class="mb-10">
-					<div class="flex flex-wrap items-center gap-3 mb-4">
-						<a href={'/projects/' + project.category} class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">
-							{category?.title}
-						</a>
-						<span
-							class="text-xs font-mono px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full border border-blue-100 dark:border-blue-800/50"
-						>
-							{project.status}
-						</span>
-						<span
-							class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 rounded-full border border-slate-200 dark:border-zinc-700"
-						>
-							<Calendar class="w-3 h-3" />
-							{project.date}
-						</span>
-					</div>
-
-					<h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 dark:text-zinc-100 mb-4">
-						{project.title}
-					</h1>
-					<p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-3">{project.context}</p>
-					<p class="text-xl text-slate-600 dark:text-zinc-400 leading-relaxed">
-						{project.tagline}
-					</p>
-
-					{#if hasLinks}
-						<div class="flex flex-wrap gap-3 mt-6">
-							{#if links.github}
-								<a
-									href={links.github}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-								>
-									<BrandIcon name="github" className="w-4 h-4" />
-									{t().projects.github}
-								</a>
-							{/if}
-							{#if links.demo}
-								<a
-									href={links.demo}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="inline-flex items-center gap-2 bg-white hover:bg-slate-50 dark:bg-zinc-900 dark:hover:bg-zinc-800 text-slate-900 dark:text-zinc-100 border border-slate-200 dark:border-zinc-800 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-								>
-									{t().projects.live}
-									<ArrowUpRight class="w-4 h-4" />
-								</a>
-							{/if}
-						</div>
-					{/if}
-				</header>
-
-				{#if project.image && hasImage(project.image) && !photoError}
-                    <img src="/{project.image}" alt={project.title} onerror={() => (photoError = true)} class="w-full rounded-lg mb-10" />
-                {:else}
-                    <hr class="border-slate-200 dark:border-zinc-800 mb-10" />
-                {/if}
-
-				<div class="max-w-none mb-12">
-					<p class="text-lg text-slate-700 dark:text-zinc-300 leading-relaxed">
-						{project.description}
-					</p>
-				</div>
-
-				<div class="grid md:grid-cols-2 gap-6 mb-12">
-					<Reveal>
-						<div class="p-6 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 h-full">
-							<div class="flex items-center gap-3 mb-4">
-								<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-									<Target class="w-4 h-4" />
-								</span>
-								<h2 class="font-bold text-slate-900 dark:text-zinc-100">
-									{t().projects.challengesLabel}
-								</h2>
-							</div>
-							<p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-								{project.challenges}
-							</p>
-						</div>
-					</Reveal>
-
-					<Reveal delay={100}>
-						<div class="p-6 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 h-full">
-							<div class="flex items-center gap-3 mb-4">
-								<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-									<Wrench class="w-4 h-4" />
-								</span>
-								<h2 class="font-bold text-slate-900 dark:text-zinc-100">
-									{t().projects.solutionsLabel}
-								</h2>
-							</div>
-							<p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-								{project.solutions}
-							</p>
-						</div>
-					</Reveal>
-				</div>
-
-				<Reveal>
-					<div class="mb-12">
-						<h2 class="font-bold text-xl text-slate-900 dark:text-zinc-100 mb-4">
-							{t().projects.techLabel}
-						</h2>
-						<div class="flex flex-wrap gap-2">
-							{#each project.tech as tech}
-								<span
-									class="px-3 py-1.5 text-sm font-mono rounded-lg bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border border-slate-200 dark:border-zinc-700"
-								>
-									{tech}
-								</span>
-							{/each}
-						</div>
-					</div>
-				</Reveal>
-
-				<Reveal>
-					<div class="p-6 rounded-xl border border-blue-200 dark:border-blue-900/50 bg-blue-50 dark:bg-blue-900/10 mb-12">
-						<div class="flex items-center gap-3 mb-4">
-							<span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
-								<Lightbulb class="w-4 h-4" />
-							</span>
-							<h2 class="font-bold text-slate-900 dark:text-zinc-100">
-								{t().projects.lessonsLabel}
-							</h2>
-						</div>
-						<ul class="space-y-2.5">
-							{#each project.lessons as lesson}
-								<li class="flex items-start gap-2 text-sm text-slate-700 dark:text-zinc-300">
-									<span class="text-blue-600 dark:text-blue-400 font-mono mt-0.5">&gt;&nbsp;</span>
-									{lesson}
-								</li>
-							{/each}
-						</ul>
-					</div>
-				</Reveal>
-
-				{#if related.length}
-					<div>
-						<h2 class="font-bold text-xl text-slate-900 dark:text-zinc-100 mb-6">
-							{t().projects.relatedLabel}
-						</h2>
-						<div class="grid grid-cols-1 gap-4">
-							{#each related as relatedProject}
-								<ProjectCard project={relatedProject} />
-							{/each}
-						</div>
+				{#if hasLinks}
+					<div class="flex flex-wrap gap-3 mt-6">
+						{#if links.github}
+							<a href={links.github} target="_blank" rel="noopener noreferrer" class="nb-btn nb-btn-solid">
+								{t().projects.github}<span class="nb-arrow nb-arrow-out text-[0.8em]" aria-hidden="true"></span>
+							</a>
+						{/if}
+						{#if links.demo}
+							<a href={links.demo} target="_blank" rel="noopener noreferrer" class="nb-btn bg-card">
+								{t().projects.live}<span class="nb-arrow nb-arrow-out text-[0.8em]" aria-hidden="true"></span>
+							</a>
+						{/if}
 					</div>
 				{/if}
-			</div>
-		</main>
+			</header>
 
-		<Footer />
-	</div>
-{:else}
-	<div class="min-h-screen flex items-center justify-center pt-16">
-		<div class="text-center">
-			<h1 class="text-2xl font-bold text-slate-900 dark:text-zinc-100 mb-4">404</h1>
-			<a href="/" class="text-blue-600 dark:text-blue-400 font-medium">
-				{t().misc.notFound}
-			</a>
+			{#if project.image && hasImage(project.image) && !photoError}
+				<figure class="nb-taped nb-tilt-s mt-12 p-2">
+					<img src="/{project.image}" alt={project.title} onerror={() => (photoError = true)} class="w-full" />
+				</figure>
+			{:else}
+				<hr class="mt-9 border-t-[1.5px] border-ink-3" />
+			{/if}
+
+			<p class="mt-9 text-lg leading-relaxed">{project.description}</p>
+
+			<div class="grid md:grid-cols-2 gap-x-8 gap-y-10 mt-12">
+				<section class="nb-taped nb-tilt-l px-6 pt-8 pb-6">
+					<h2 class="text-xl font-bold">{t().projects.challengesLabel}</h2>
+					<p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-2">{project.challenges}</p>
+				</section>
+				<section class="nb-taped nb-taped-one nb-tilt-r px-6 pt-8 pb-6">
+					<h2 class="text-xl font-bold">{t().projects.solutionsLabel}</h2>
+					<p class="mt-2.5 text-[0.95rem] leading-relaxed text-ink-2">{project.solutions}</p>
+				</section>
+			</div>
+
+			<section class="mt-12">
+				<h2 class="nb-hand text-[2rem] leading-tight text-pen">{t().projects.techLabel}</h2>
+				<ul class="nb-terms mt-3 font-mono text-[0.95rem]">
+					{#each project.tech as tech}<li>{tech}</li>{/each}
+				</ul>
+			</section>
+
+			<section class="nb-sketch mt-12 px-6 pt-5 pb-6 bg-card">
+				<h2 class="nb-hand text-[2rem] leading-tight text-pen">{t().projects.lessonsLabel}</h2>
+				<ul class="nb-dashes mt-3 space-y-2.5">
+					{#each project.lessons as lesson}
+						<li class="leading-relaxed">{lesson}</li>
+					{/each}
+				</ul>
+			</section>
+
+			{#if related.length}
+				<section class="mt-14">
+					<h2 class="nb-hand mb-4 text-[2rem] leading-tight text-pen">{t().projects.relatedLabel}</h2>
+					<div class="border-b-[1.5px] border-ink-3">
+						{#each related as relatedProject (relatedProject.slug)}
+							<ProjectCard project={relatedProject} />
+						{/each}
+					</div>
+				</section>
+			{/if}
 		</div>
-	</div>
-{/if}
+	{:else}
+		<div class="pt-16 pb-10 text-center">
+			<h1 class="nb-hand text-7xl text-pen">404</h1>
+			<p class="mt-6"><a href="/" class="nb-link font-semibold">{t().misc.notFound}</a></p>
+		</div>
+	{/if}
+</PageShell>

@@ -3,7 +3,27 @@ import type { Dictionary } from './types';
 import { projectsEn } from '../projects/en';
 
 export const en: Dictionary = {
-	blueprint: {"headline": ["Engineering", "for industry."], "selectedWork": "Selected projects", "allProjects": "Explore projects", "figureCaption": "Industrial systems · Concept illustration"},
+	notebook: {
+		brand: 'engineering notebook',
+		tagline: 'Engineering for industry.',
+		fields: { section: 'Section', book: 'Book No.', date: 'Date', page: 'Page' },
+		contents: 'Contents',
+		log: 'Log',
+		selectedWork: 'Selected projects',
+		allProjects: 'Explore projects',
+		locationNote: 'currently in Nancy, France',
+		signed: 'Signed',
+		numbers: 'In numbers',
+		sketch: {
+			caption: 'fig. 1 — from the field to the software',
+			steps: [
+				{ title: 'sensors · drives', detail: 'motors, compressors, variable-speed drives', note: 'EE' },
+				{ title: 'PID · PLC', detail: 'Simulink models, SINAMICS G120, TIA Portal', note: 'EE + IE' },
+				{ title: 'MQTT · PostgreSQL', detail: 'telemetry, maintenance records, Redis', note: 'IE + CS' },
+				{ title: 'FastAPI · Streamlit', detail: 'APIs, offline-first sync, supervision dashboards', note: 'CS' }
+			]
+		}
+	},
 	meta: {
 		description:
 			'Younes ABOUDRAR, electrical engineering student studying digital systems. Backend development and industrial digitalization. Available for a six-month final-year internship from early March 2027.'
@@ -304,6 +324,11 @@ export const en: Dictionary = {
 				href: '/skills',
 				title: 'Skills',
 				description: 'Tools and methods used during internships and academic work.'
+			},
+			{
+				href: '/now',
+				title: 'Now',
+				description: 'What I am working on at the moment.'
 			},
 			{
 				href: '/contact',

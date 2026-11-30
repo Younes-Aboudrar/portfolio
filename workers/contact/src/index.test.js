@@ -22,6 +22,13 @@ test('successful request forwards only validated mail fields, including without 
  const mail = JSON.parse(send.mock.calls[0].arguments[1].body);
  assert.deepEqual(mail.to, ['younes@aboudrar.dev']); assert.equal(mail.reply_to, valid.email);
 });
+test('line breaks in the name cannot reach the email subject', async () => {
+ const send = mock.method(globalThis, 'fetch', async () => new Response('{}'));
+ const response = await worker.fetch(request({ ...valid, name: 'Visitor\r\nBcc: x@example.com\t' }), environment());
+ assert.equal(response.status, 200);
+ const mail = JSON.parse(send.mock.calls[0].arguments[1].body);
+ assert.equal(mail.subject, 'contact - Visitor Bcc: x@example.com <visitor@example.com>'); assert.doesNotMatch(mail.text, /\r/);
+});
 for (const binding of ['CONTACT_RATE_LIMITER', 'CONTACT_TOTAL_LIMITER']) {
  test(`${binding} rejects exhausted quota before email`, async () => {
   const send = mock.method(globalThis, 'fetch', async () => new Response('{}')); const env = environment();

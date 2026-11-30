@@ -1,0 +1,360 @@
+/*
+ * Lab Notebook — shared building blocks (portfolio, blog, wiki).
+ * Plain classes, prefixed `nb-`, so Svelte, Astro and Markdown can all use them.
+ * Colours come from the `--nb-*` tokens, which switch with the theme.
+ */
+@layer components {
+	/* Quad-ruled paper: 5 mm minor grid, 25 mm major grid. */
+	.nb-quad {
+		background-color: var(--nb-paper);
+		background-image:
+			linear-gradient(var(--nb-grid-strong) 1px, transparent 1px),
+			linear-gradient(90deg, var(--nb-grid-strong) 1px, transparent 1px),
+			linear-gradient(var(--nb-grid) 1px, transparent 1px),
+			linear-gradient(90deg, var(--nb-grid) 1px, transparent 1px);
+		background-size:
+			100px 100px,
+			100px 100px,
+			20px 20px,
+			20px 20px;
+	}
+
+	/* Handwriting. Headings and short annotations only, never body text. */
+	.nb-hand {
+		font-family: var(--nb-font-hand);
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	/* A box drawn by hand with the blue pen. */
+	.nb-sketch {
+		border: 2px solid var(--nb-pen);
+		border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+	}
+
+	/* A sheet lying on the page. */
+	.nb-sheet {
+		background: var(--nb-card);
+		box-shadow:
+			0 1px 2px var(--nb-shadow),
+			0 10px 18px -12px var(--nb-shadow);
+	}
+
+	/* A sheet taped onto the page: two strips of tape, or one with `nb-taped-one`. */
+	.nb-taped {
+		position: relative;
+		background: var(--nb-card);
+		box-shadow:
+			0 1px 2px var(--nb-shadow),
+			0 10px 18px -12px var(--nb-shadow);
+	}
+	.nb-taped::before,
+	.nb-taped::after {
+		content: '';
+		position: absolute;
+		top: -11px;
+		width: 88px;
+		max-width: 34%;
+		height: 24px;
+		background: var(--nb-tape);
+		pointer-events: none;
+	}
+	.nb-taped::before {
+		left: 22px;
+		transform: rotate(-4deg);
+	}
+	.nb-taped::after {
+		right: 20px;
+		transform: rotate(5deg);
+	}
+	.nb-taped-one::before {
+		left: 50%;
+		margin-left: -44px;
+		transform: rotate(-2deg);
+	}
+	.nb-taped-one::after {
+		display: none;
+	}
+
+	/* Slight tilts, as if placed by hand. */
+	.nb-tilt-l {
+		transform: rotate(-0.7deg);
+	}
+	.nb-tilt-r {
+		transform: rotate(0.6deg);
+	}
+	.nb-tilt-s {
+		transform: rotate(-0.35deg);
+	}
+
+	/* Highlighter. */
+	.nb-mark {
+		padding: 0.05em 0.3em;
+		background: var(--nb-marker);
+		color: var(--nb-ink);
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	/* On large handwriting the highlighter only covers the lower part of the letters. */
+	.nb-mark-low {
+		padding: 0 0.12em;
+		background: linear-gradient(transparent 42%, var(--nb-marker) 42%, var(--nb-marker) 90%, transparent 90%);
+		color: inherit;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	/* Red-pen wavy underline, for section headings inside long text. */
+	.nb-wavy {
+		text-decoration: underline wavy var(--nb-red);
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 0.32em;
+	}
+
+	/* Printed page-header fields with handwritten values. */
+	.nb-fields {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+		gap: 0.75rem 1.75rem;
+		margin: 0;
+	}
+	.nb-field {
+		display: flex;
+		align-items: flex-end;
+		gap: 0.6rem;
+		min-width: 0;
+		padding-bottom: 2px;
+		border-bottom: 1.5px solid var(--nb-ink-3);
+	}
+	.nb-field-label {
+		flex: none;
+		padding-bottom: 0.2rem;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--nb-ink-3);
+	}
+	.nb-field-value {
+		min-width: 0;
+		margin: 0;
+		font-family: var(--nb-font-hand);
+		font-size: 1.25rem;
+		line-height: 1.25;
+		overflow-wrap: anywhere;
+		color: var(--nb-pen);
+	}
+
+	/* On a phone the fields pack along the line; a `nb-field-wide` one takes a full line. */
+	@media (max-width: 40rem) {
+		.nb-fields {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.6rem 1.25rem;
+		}
+		.nb-field {
+			flex: 1 1 auto;
+		}
+		.nb-field-wide {
+			flex-basis: 100%;
+		}
+	}
+
+	/* Small printed label. */
+	.nb-label {
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--nb-ink-3);
+	}
+
+	/* Dotted leader of a contents line. */
+	.nb-leader {
+		flex: 1;
+		min-width: 1.25rem;
+		border-bottom: 2px dotted var(--nb-ink-3);
+		transform: translateY(-0.28em);
+	}
+
+	/* Links written with the pen. */
+	.nb-link {
+		color: var(--nb-pen);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 3px;
+	}
+	.nb-link:hover {
+		color: var(--nb-red);
+	}
+
+	/* Printed buttons. */
+	.nb-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0 0.85rem;
+		border: 1.5px solid var(--nb-ink);
+		background: transparent;
+		color: var(--nb-ink);
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.nb-btn:hover {
+		background: var(--nb-ink);
+		color: var(--nb-paper);
+	}
+	.nb-btn-solid {
+		background: var(--nb-ink);
+		color: var(--nb-paper);
+	}
+	.nb-btn-solid:hover {
+		border-color: var(--nb-pen);
+		background: var(--nb-pen);
+		color: var(--nb-paper);
+	}
+	.nb-btn:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+
+	/* Hand-drawn call to action: combine with `nb-sketch`. */
+	.nb-cta {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 3.1rem;
+		padding: 0 1.5rem;
+		color: var(--nb-pen);
+		font-size: 1.05rem;
+		font-weight: 700;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	.nb-cta:hover {
+		background: var(--nb-marker);
+		color: var(--nb-ink);
+	}
+
+	/* Hand-drawn arrow, in the current text colour. */
+	.nb-arrow {
+		display: inline-block;
+		flex: none;
+		width: 1.5em;
+		height: 0.75em;
+		vertical-align: middle;
+		background: currentColor;
+		-webkit-mask: var(--nb-arrow) center / contain no-repeat;
+		mask: var(--nb-arrow) center / contain no-repeat;
+	}
+	.nb-arrow-left {
+		transform: scaleX(-1);
+	}
+	.nb-arrow-out {
+		transform: rotate(-38deg);
+	}
+	.nb-arrow-down {
+		transform: rotate(90deg);
+	}
+	.nb-arrow-up {
+		transform: rotate(-90deg);
+	}
+
+	/* Lists: a pen dash, or a hand-drawn tick box. */
+	.nb-dashes {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.nb-dashes > li {
+		position: relative;
+		padding-left: 1.4em;
+	}
+	.nb-dashes > li::before {
+		content: '';
+		position: absolute;
+		left: 0.1em;
+		top: 0.72em;
+		width: 0.75em;
+		height: 2px;
+		border-radius: 2px;
+		background: var(--nb-pen);
+		transform: rotate(-4deg);
+	}
+
+	/* A line of terms separated by middle dots (stacks, skills). */
+	.nb-terms {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2em 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.nb-terms > li {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+	.nb-terms > li:not(:last-child)::after {
+		content: '·';
+		margin: 0 0.5em;
+		color: var(--nb-ink-3);
+	}
+
+	/* Forms: write on the line. */
+	.nb-input,
+	.nb-textarea {
+		display: block;
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.35rem 0.25rem;
+		border: 0;
+		border-bottom: 1.5px solid var(--nb-ink-3);
+		border-radius: 0;
+		background-color: transparent;
+		color: var(--nb-pen);
+		font-family: var(--nb-font-hand);
+		font-size: 1.2rem;
+		line-height: 1.6;
+	}
+	.nb-input::placeholder,
+	.nb-textarea::placeholder {
+		color: var(--nb-ink-3);
+		opacity: 0.85;
+	}
+	.nb-input:focus,
+	.nb-textarea:focus {
+		border-bottom-color: var(--nb-pen);
+	}
+	.nb-textarea {
+		padding-top: 0;
+		border-bottom: 0;
+		line-height: 2.25rem;
+		resize: vertical;
+		background-image: repeating-linear-gradient(
+			transparent 0,
+			transparent calc(2.25rem - 1.5px),
+			var(--nb-ink-3) calc(2.25rem - 1.5px),
+			var(--nb-ink-3) 2.25rem
+		);
+		background-attachment: local;
+	}
+	.nb-select {
+		display: block;
+		width: 100%;
+		min-height: 2.75rem;
+		padding: 0.45rem 0.6rem;
+		border: 1.5px solid var(--nb-ink);
+		border-radius: 0;
+		background-color: var(--nb-card);
+		color: var(--nb-ink);
+		font-size: 1rem;
+	}
+}

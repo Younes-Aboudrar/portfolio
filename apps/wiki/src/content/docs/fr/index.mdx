@@ -3,78 +3,42 @@ title: abwiki
 description: Mon second cerveau — tout ce que j'apprends, organisé et recherchable.
 ---
 
-<div class="sl-flex sl-flex-col sl-gap-4 sl-mt-4">
-	<h2 class="!sl-text-4xl sm:!sl-text-5xl">Mon second cerveau en ligne</h2>
-	<p class="!sl-text-lg !sl-my-0">
-		Tout ce que j'ai appris, structuré et <strong>recherchable</strong>.
-		Avant de chercher sur Internet, je cherche d'abord ici. Ce que je ne trouve
-		pas, je l'apprends, puis je l'ajoute.
-	</p>
-	<div class="sl-notice sl-notice--tip sl-my-0">
-		<p class="sl-my-0">
-			💡 Utilise la barre de recherche en haut pour trouver n'importe quelle note.
-		</p>
-	</div>
+<div class="not-content">
+	<p class="nb-hand m-0 text-[1.9rem] leading-tight text-pen">Mon second cerveau en ligne</p>
+	<p class="mt-3 mb-0 max-w-2xl text-lg leading-relaxed">Tout ce que j'ai appris, structuré et <mark class="nb-mark">recherchable</mark>. Avant de chercher sur Internet, je cherche d'abord ici. Ce que je ne trouve pas, je l'apprends, puis je l'ajoute.</p>
+	<p class="nb-hand mt-4 mb-0 text-lg leading-snug text-redpen"><span class="nb-arrow nb-arrow-up mr-1" aria-hidden="true"></span> utilise la barre de recherche en haut pour trouver n'importe quelle note</p>
 </div>
 
 ## Parcourir par catégorie
 
-<div class="grid sm:grid-cols-2 gap-4 not-prose my-6">
-	<a
-		href="/fr/engineering/"
-		class="group flex flex-col gap-2 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors no-underline"
-	>
-		<span class="text-3xl">⚙️</span>
-		<span class="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Ingénierie</span>
-		<span class="text-sm text-slate-600 dark:text-zinc-400">Automatisation, TIA Portal, énergie, systèmes.</span>
+<div class="nb-index-grid not-prose not-content">
+	<a href="/fr/engineering/" class="nb-index-card">
+		<span class="nb-index-card-title">Ingénierie</span>
+		<span class="nb-index-card-text">Automatisation, TIA Portal, énergie, systèmes.</span>
 	</a>
-	<a
-		href="/fr/programming/"
-		class="group flex flex-col gap-2 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors no-underline"
-	>
-		<span class="text-3xl">💻</span>
-		<span class="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Programmation</span>
-		<span class="text-sm text-slate-600 dark:text-zinc-400">Python, Rust, Go, C/C++, TS, algorithmes.</span>
+	<a href="/fr/programming/" class="nb-index-card">
+		<span class="nb-index-card-title">Programmation</span>
+		<span class="nb-index-card-text">Python, Rust, Go, C/C++, TS, algorithmes.</span>
 	</a>
-	<a
-		href="/fr/math-physics/"
-		class="group flex flex-col gap-2 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors no-underline"
-	>
-		<span class="text-3xl">📐</span>
-		<span class="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Maths & Physique</span>
-		<span class="text-sm text-slate-600 dark:text-zinc-400">Fondamentaux et références pour l'ingénierie.</span>
+	<a href="/fr/math-physics/" class="nb-index-card">
+		<span class="nb-index-card-title">Maths & Physique</span>
+		<span class="nb-index-card-text">Fondamentaux et références pour l'ingénierie.</span>
 	</a>
-	<a
-		href="/fr/tools-devops/"
-		class="group flex flex-col gap-2 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors no-underline"
-	>
-		<span class="text-3xl">🧰</span>
-		<span class="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Outils & DevOps</span>
-		<span class="text-sm text-slate-600 dark:text-zinc-400">Linux, Docker, Git, Neovim, LaTeX, cloud.</span>
+	<a href="/fr/tools-devops/" class="nb-index-card">
+		<span class="nb-index-card-title">Outils & DevOps</span>
+		<span class="nb-index-card-text">Linux, Docker, Git, Neovim, LaTeX, cloud.</span>
 	</a>
-	<a
-		href="/fr/ai-ml/"
-		class="group flex flex-col gap-2 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors no-underline"
-	>
-		<span class="text-3xl">🤖</span>
-		<span class="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">IA / ML</span>
-		<span class="text-sm text-slate-600 dark:text-zinc-400">Machine learning, data science, LLMs.</span>
+	<a href="/fr/ai-ml/" class="nb-index-card">
+		<span class="nb-index-card-title">IA / ML</span>
+		<span class="nb-index-card-text">Machine learning, data science, LLMs.</span>
 	</a>
-	<a
-		href="/fr/finance-mindset/"
-		class="group flex flex-col gap-2 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors no-underline"
-	>
-		<span class="text-3xl">💰</span>
-		<span class="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Finance & Mindset</span>
-		<span class="text-sm text-slate-600 dark:text-zinc-400">Business, investissement, habitudes, mental.</span>
+	<a href="/fr/finance-mindset/" class="nb-index-card">
+		<span class="nb-index-card-title">Finance & Mindset</span>
+		<span class="nb-index-card-text">Business, investissement, habitudes, mental.</span>
 	</a>
-	<a
-		href="/fr/logistics/"
-		class="group flex flex-col gap-2 p-6 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-emerald-400 dark:hover:border-emerald-700 transition-colors no-underline"
-	>
-		<span class="text-3xl">🚛</span>
-		<span class="text-lg font-bold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Logistique & Transport</span>
-		<span class="text-sm text-slate-600 dark:text-zinc-400">Courtiers en fret, transport de marchandises, chaîne d'approvisionnement.</span>
+	<a href="/fr/logistics/" class="nb-index-card">
+		<span class="nb-index-card-title">Logistique & Transport</span>
+		<span class="nb-index-card-text">Courtiers en fret, transport de marchandises, chaîne d'approvisionnement.</span>
 	</a>
 </div>
 

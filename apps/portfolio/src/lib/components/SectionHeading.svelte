@@ -1,12 +1,10 @@
 <script lang="ts">
-  let { title, headingLevel = 2, children }: {
-    title: string;
-    path: string;
-    headingLevel?: 1 | 2;
-    children: import('svelte').Snippet;
-  } = $props();
+	// Section titles are written by hand, with the blue pen.
+	let { title, headingLevel = 2, id }: { title: string; headingLevel?: 1 | 2; id?: string } = $props();
 </script>
-<div class="flex items-center gap-4 mb-12 pb-6 border-b border-slate-200 dark:border-zinc-800">
-  <span class="text-blue-600 dark:text-blue-400 shrink-0">{@render children()}</span>
-  <svelte:element this={headingLevel === 1 ? 'h1' : 'h2'} class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-zinc-100">{title}</svelte:element>
-</div>
+
+<svelte:element
+	this={headingLevel === 1 ? 'h1' : 'h2'}
+	{id}
+	class="nb-hand text-pen leading-[1.1] break-words {headingLevel === 1 ? 'text-[2.1rem] min-[26rem]:text-[2.6rem] sm:text-6xl' : 'text-[1.9rem] min-[26rem]:text-[2.1rem] sm:text-4xl'}"
+>{title}</svelte:element>

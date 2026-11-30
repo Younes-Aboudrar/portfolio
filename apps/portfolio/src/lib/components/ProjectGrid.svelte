@@ -2,9 +2,7 @@
 	import { t } from '#lib/i18n/i18n.svelte.ts';
 	import type { ProjectCategory } from '#lib/i18n/types.ts';
 	import SectionHeading from './SectionHeading.svelte';
-	import Reveal from './Reveal.svelte';
 	import ProjectCard from './ProjectCard.svelte';
-	import { Code, ArrowLeft, ArrowUpRight } from '@lucide/svelte';
 
 	let { headingLevel = 2, category }: { headingLevel?: 1 | 2; category?: ProjectCategory } = $props();
 	const selectedCategory = $derived(t().projects.categories.find((item) => item.id === category));
@@ -17,66 +15,60 @@
 				]
 			: [{ id: 'category-projects', title: selectedCategory?.title ?? '', items }]
 	);
+	const tilts = ['nb-tilt-l', 'nb-tilt-r', 'nb-tilt-s'];
 </script>
 
-<section id="projects" class="py-20">
+<section id="projects" class="pt-10">
 	{#if selectedCategory}
-		<a href="/projects" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 mb-8">
-			<ArrowLeft class="w-4 h-4" />
+		<a href="/projects" class="nb-link inline-flex items-center gap-2 mb-5 text-[0.95rem] font-semibold">
+			<span class="nb-arrow nb-arrow-left" aria-hidden="true"></span>
 			{t().projects.allCategories}
 		</a>
 	{/if}
 
-	<SectionHeading {headingLevel} title={selectedCategory?.title ?? t().projects.heading} path={category ? 'projects/' + category : 'projects'}>
-		<Code class="w-5 h-5" />
-	</SectionHeading>
-	<p class="text-lg text-slate-600 dark:text-zinc-400 max-w-3xl leading-relaxed -mt-6 mb-10">
+	<SectionHeading {headingLevel} title={selectedCategory?.title ?? t().projects.heading} />
+	<p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-2">
 		{selectedCategory?.description ?? t().projects.subheading}
 	</p>
 
 	{#if !selectedCategory}
-		<div class="grid sm:grid-cols-2 gap-6">
+		<div class="grid md:grid-cols-3 gap-x-8 gap-y-10 mt-11">
 			{#each t().projects.categories as group, i}
 				{@const count = t().projects.items.filter((item) => item.category === group.id).length}
-				<Reveal delay={(i % 2) * 80} className="h-full">
-					<a href={'/projects/' + group.id} class="group flex flex-col h-full p-6 sm:p-8 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-blue-400 dark:hover:border-blue-700 transition-colors">
-						<div class="flex items-start justify-between gap-4 mb-4">
-							<h2 class="text-2xl font-bold text-slate-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400">{group.title}</h2>
-							<ArrowUpRight class="w-5 h-5 shrink-0 text-blue-600 dark:text-blue-400" />
-						</div>
-						<p class="text-slate-600 dark:text-zinc-400 leading-relaxed mb-6">{group.description}</p>
-						<p class="text-sm font-medium text-blue-600 dark:text-blue-400 mt-auto">{count} {count === 1 ? t().projects.projectSingular : t().projects.projectPlural}</p>
-					</a>
-				</Reveal>
+				<a href={'/projects/' + group.id} class="nb-taped {i % 2 === 1 ? 'nb-taped-one' : ''} {tilts[i % tilts.length]} group flex flex-col h-full px-6 pt-8 pb-5 text-ink">
+					<h2 class="text-2xl font-bold leading-tight group-hover:text-pen">{group.title}</h2>
+					<p class="mt-3 mb-5 text-[0.95rem] leading-relaxed text-ink-2">{group.description}</p>
+					<p class="nb-hand inline-flex items-center gap-2 mt-auto text-xl text-redpen">
+						{count} {count === 1 ? t().projects.projectSingular : t().projects.projectPlural}<span class="nb-arrow" aria-hidden="true"></span>
+					</p>
+				</a>
 			{/each}
 		</div>
 	{:else}
-		<nav aria-label={t().projects.heading} class="flex flex-wrap gap-2 mb-10">
+		<nav aria-label={t().projects.heading} class="flex flex-wrap gap-2 mt-8">
 			{#each t().projects.categories as group}
-				<a href={'/projects/' + group.id} aria-current={group.id === category ? 'page' : undefined} class="px-3 py-2 rounded-lg text-sm font-medium border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 aria-[current=page]:bg-blue-50 aria-[current=page]:text-blue-700 dark:aria-[current=page]:bg-blue-900/20 dark:aria-[current=page]:text-blue-300">
+				<a href={'/projects/' + group.id} aria-current={group.id === category ? 'page' : undefined} class="nb-btn bg-card aria-[current=page]:bg-ink aria-[current=page]:text-paper">
 					{group.title}
 				</a>
 			{/each}
 		</nav>
 		{#if category === 'academic'}
-			<div class="flex flex-wrap gap-4 mb-10">
+			<div class="flex flex-wrap gap-x-6 gap-y-2 mt-6">
 				{#each groups as group}
-					<a href={'#' + group.id} class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline">{group.title} ({group.items.length})</a>
+					<a href={'#' + group.id} class="nb-link text-[0.95rem] font-semibold">{group.title} ({group.items.length})</a>
 				{/each}
 			</div>
 		{/if}
-		<div class="space-y-16">
+		<div class="mt-9 space-y-14">
 			{#each groups as group}
 				{#if group.items.length}
 					<div id={group.id} class="scroll-mt-24">
 						{#if category === 'academic'}
-							<h2 class="text-2xl font-bold text-slate-900 dark:text-zinc-100 mb-6">{group.title}</h2>
+							<h2 class="nb-hand mb-4 text-[1.9rem] min-[26rem]:text-[2.1rem] sm:text-4xl leading-[1.1] text-pen break-words">{group.title}</h2>
 						{/if}
-						<div class="grid grid-cols-1 gap-4">
-							{#each group.items as project, i (project.slug)}
-								<Reveal delay={(i % 2) * 80} className="h-full">
-									<ProjectCard {project} compact={project.kind === 'coursework'} />
-								</Reveal>
+						<div class="border-b-[1.5px] border-ink-3">
+							{#each group.items as project (project.slug)}
+								<ProjectCard {project} compact={project.kind === 'coursework'} />
 							{/each}
 						</div>
 					</div>

@@ -1,6 +1,9 @@
 ---
 title: IA / ML
 description: Machine learning, data science et intelligence artificielle.
+sidebar:
+  label: "Vue d'ensemble"
+  order: 0
 ---
 
 Mes notes sur l'intelligence artificielle : machine learning, data science,

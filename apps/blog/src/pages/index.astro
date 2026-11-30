@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Field from '../components/Field.astro';
 import PostCard from '../components/PostCard.astro';
 import { getCollection } from 'astro:content';
-import { uniqueTags } from '../lib/utils';
+import { entryNumbers, uniqueTags } from '../lib/utils';
 
 const posts = (await getCollection('posts'))
 	.filter((post) => !post.data.draft)
@@ -10,40 +11,44 @@ const posts = (await getCollection('posts'))
 
 const latest = posts.slice(0, 6);
 const tags = uniqueTags(posts).slice(0, 12);
+const numbers = entryNumbers(posts);
 ---
 
 <BaseLayout title="ablog — la route vers le million">
-	<section class="mb-14">
-		<p class="font-mono text-sm text-emerald-600 dark:text-emerald-400 mb-3">
-			<span class="animate-pulse">▮</span> y. aboudrar — blog quotidien
-		</p>
-		<h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-			La route vers <span class="text-gradient-accent">le million</span>.
+	<Fragment slot="fields">
+		<Field label="Rubrique" value="Journal" wide />
+		<Field label="Carnet n°" value="2" />
+		<Field label="Entrées" value={posts.length} />
+	</Fragment>
+
+	<section class="pt-10">
+		<p class="nb-hand inline-block text-xl leading-snug text-redpen -rotate-1">y. aboudrar — blog quotidien</p>
+		<h1 class="nb-hand mt-2 text-[2.5rem] sm:text-6xl leading-[1.12] text-pen">
+			La route vers <mark class="nb-mark-low">le million</mark>.
 		</h1>
-		<p class="mt-5 text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+		<p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">
 			Je documente ma progression vers 1 000 000 € : finance personnelle,
 			développement, apprentissage et état d'esprit. En toute transparence.
 		</p>
-		<div class="mt-8 flex flex-wrap gap-2">
+		<ul class="nb-hand flex flex-wrap gap-x-5 gap-y-1 mt-6 text-xl leading-snug">
 			{tags.map(({ tag, count }) => (
-				<a
-					href={`/tags/${tag}/`}
-					class="font-mono text-xs px-3 py-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors no-underline"
-				>
-					#{tag} <span class="text-zinc-400">{count}</span>
-				</a>
+				<li>
+					<a href={`/tags/${tag}/`} class="text-pen hover:text-redpen">
+						#{tag}<sup class="ml-0.5 font-mono text-[0.7rem] text-ink-3">{count}</sup>
+					</a>
+				</li>
 			))}
-		</div>
+		</ul>
 	</section>
 
-	<section>
-		<div class="flex items-center justify-between mb-6">
-			<h2 class="text-2xl font-bold tracking-tight">Derniers articles</h2>
-			<a href="/archive/" class="font-mono text-sm text-emerald-600 dark:text-emerald-400 hover:underline no-underline">
-				tout voir -&gt;
+	<section class="pt-12" aria-labelledby="latest-heading">
+		<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 mb-5">
+			<h2 id="latest-heading" class="nb-hand text-[2.1rem] sm:text-4xl leading-[1.1] text-pen">Derniers articles</h2>
+			<a href="/archive/" class="nb-link inline-flex items-center gap-2 font-bold">
+				tout voir<span class="nb-arrow" aria-hidden="true"></span>
 			</a>
 		</div>
-		<div class="grid sm:grid-cols-2 gap-5">
+		<div class="border-b-[1.5px] border-ink-3">
 			{latest.map((post) => (
 				<PostCard
 					title={post.data.title}
@@ -51,6 +56,9 @@ const tags = uniqueTags(posts).slice(0, 12);
 					href={`/posts/${post.id}/`}
 					date={post.data.pubDate}
 					tags={post.data.tags}
+					number={numbers.get(post.id)}
+					lang={post.data.lang}
+					heading="h3"
 				/>
 			))}
 		</div>

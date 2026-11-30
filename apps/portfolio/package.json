@@ -12,9 +12,7 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
 	"dependencies": {
-		"@aboudrar/shared": "*",
-		"@fontsource-variable/manrope": "^5.3.0",
-		"@fontsource/ibm-plex-mono": "^5.3.0"
+		"@aboudrar/shared": "*"
 	},
 	"devDependencies": {
 		"@lucide/svelte": "^1.31.0",

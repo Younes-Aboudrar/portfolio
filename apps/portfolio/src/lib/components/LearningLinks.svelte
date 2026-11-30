@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { BookOpen, FileText, ArrowUpRight } from '@lucide/svelte';
 	import { getLocale, t } from '#lib/i18n/i18n.svelte.ts';
 	import { learningLinks } from '#lib/learning.ts';
 	import siteStatus from '#lib/site-status.json';
@@ -8,23 +7,23 @@
 	const links = $derived(learningLinks(id, getLocale()));
 </script>
 
-<div class="mt-6 border-t border-slate-200 dark:border-zinc-800 pt-5">
-	<p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-3">{t().learning.heading}</p>
-	<ul class="flex flex-wrap gap-2 text-sm text-slate-700 dark:text-zinc-300">
+<div class="mt-5 pt-4 border-t border-dashed border-ink-3">
+	<p class="nb-label mb-1.5">{t().learning.heading}</p>
+	<ul class="nb-dashes nb-hand space-y-1 text-[1.1rem] leading-snug text-pen">
 		{#each learning as item}
-			<li class="rounded-md bg-slate-100 dark:bg-zinc-800 px-2.5 py-1">{item}</li>
+			<li>{item}</li>
 		{/each}
 	</ul>
-	<div class="relative z-10 mt-4 flex flex-wrap gap-3 text-sm">
-		<a href={links.blog} class="inline-flex items-center gap-2 font-medium text-blue-700 dark:text-blue-400 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500">
-			<FileText class="h-4 w-4" /> {t().learning.blog}
-			{#if !siteStatus.blog}<span class="text-xs text-slate-500 dark:text-zinc-400">· {t().learning.paused}</span>{/if}
-			<ArrowUpRight class="h-3.5 w-3.5" />
+	<div class="relative z-10 flex flex-wrap gap-x-7 gap-y-2 mt-4 text-[0.95rem]">
+		<a href={links.blog} class="nb-link inline-flex flex-wrap items-center gap-x-2 font-semibold">
+			{t().learning.blog}
+			{#if !siteStatus.blog}<span class="text-sm font-normal text-ink-3">· {t().learning.paused}</span>{/if}
+			<span class="nb-arrow nb-arrow-out text-[0.75em]" aria-hidden="true"></span>
 		</a>
-		<a href={links.wiki} class="inline-flex items-center gap-2 font-medium text-blue-700 dark:text-blue-400 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500">
-			<BookOpen class="h-4 w-4" /> {t().learning.wiki}
-			{#if !siteStatus.wiki}<span class="text-xs text-slate-500 dark:text-zinc-400">· {t().learning.paused}</span>{/if}
-			<ArrowUpRight class="h-3.5 w-3.5" />
+		<a href={links.wiki} class="nb-link inline-flex flex-wrap items-center gap-x-2 font-semibold">
+			{t().learning.wiki}
+			{#if !siteStatus.wiki}<span class="text-sm font-normal text-ink-3">· {t().learning.paused}</span>{/if}
+			<span class="nb-arrow nb-arrow-out text-[0.75em]" aria-hidden="true"></span>
 		</a>
 	</div>
 </div>

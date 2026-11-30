@@ -5,14 +5,14 @@
 	import { getLocale, initializeLocale } from '#lib/i18n/i18n.svelte.ts';
 	import { getTheme, initializeTheme } from '#lib/theme.svelte.ts';
 	import { onMount } from 'svelte';
-	onMount(() => { initializeLocale(); initializeTheme(); document.documentElement.classList.add('js'); });
+	onMount(() => { initializeLocale(); initializeTheme(); });
 
 	let { children } = $props();
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
-	<meta name="theme-color" content={getTheme() ? '#091325' : '#fbfcff'} />
+	<meta name="theme-color" content={getTheme() ? '#16181b' : '#fdfdfb'} />
 	<meta property="og:site_name" content="aboudrar.dev" />
 	<meta property="og:locale" content={getLocale() === 'fr' ? 'fr_FR' : 'en_US'} />
 </svelte:head>

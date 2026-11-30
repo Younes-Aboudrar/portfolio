@@ -3,7 +3,27 @@ import type { Dictionary } from './types';
 import { projectsFr } from '../projects/fr';
 
 export const fr: Dictionary = {
-	blueprint: {"headline": ["L’industrie,", "pensée en systèmes."], "selectedWork": "Projets à découvrir", "allProjects": "Explorer les projets", "figureCaption": "Systèmes industriels · Illustration conceptuelle"},
+	notebook: {
+		brand: 'carnet d’ingénieur',
+		tagline: 'L’industrie, pensée en systèmes.',
+		fields: { section: 'Rubrique', book: 'Carnet n°', date: 'Date', page: 'Page' },
+		contents: 'Sommaire',
+		log: 'Journal de bord',
+		selectedWork: 'Projets à découvrir',
+		allProjects: 'Explorer les projets',
+		locationNote: 'actuellement à Nancy, France',
+		signed: 'Signé',
+		numbers: 'En chiffres',
+		sketch: {
+			caption: 'fig. 1 — du terrain au logiciel',
+			steps: [
+				{ title: 'capteurs · variateurs', detail: 'moteurs, compresseurs, variateurs de vitesse', note: 'GE' },
+				{ title: 'PID · automates', detail: 'modèles Simulink, SINAMICS G120, TIA Portal', note: 'GE + GI' },
+				{ title: 'MQTT · PostgreSQL', detail: 'télémétrie, historiques de maintenance, Redis', note: 'GI + Info' },
+				{ title: 'FastAPI · Streamlit', detail: 'API, synchronisation offline-first, tableaux de supervision', note: 'Info' }
+			]
+		}
+	},
 	meta: {
 		description:
 			'Younes ABOUDRAR, élève ingénieur en génie électrique et systèmes numériques. Développement backend et digitalisation industrielle. PFE de six mois dès début mars 2027.'
@@ -305,6 +325,11 @@ export const fr: Dictionary = {
 				href: '/skills',
 				title: 'Compétences',
 				description: 'Les outils et méthodes pratiqués en stage et étudiés en formation.'
+			},
+			{
+				href: '/now',
+				title: 'En ce moment',
+				description: 'Mes priorités du moment.'
 			},
 			{
 				href: '/contact',

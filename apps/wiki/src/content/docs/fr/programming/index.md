@@ -1,6 +1,9 @@
 ---
 title: Programmation
 description: Langages, algorithmes et bonnes pratiques de développement.
+sidebar:
+  label: "Vue d'ensemble"
+  order: 0
 ---
 
 Mes notes de programmation : Python, Rust, Go, C/C++, TypeScript, algorithmes,

@@ -1,0 +1,16 @@
+/*
+ * Self-hosted typefaces of the Lab Notebook theme (all SIL Open Font License 1.1).
+ * Import this file first, before Tailwind:
+ *
+ *   @import '@aboudrar/shared/fonts.css';
+ */
+
+/* Printed text */
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
+@import '@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css';
+
+/* Code and taped-in printouts */
+@import '@fontsource-variable/atkinson-hyperlegible-mono/wght.css';
+
+/* Handwriting: headings and annotations only */
+@import '@fontsource/architects-daughter/400.css';

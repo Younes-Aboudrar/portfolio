@@ -25,7 +25,7 @@ print(f"{name} a {age} ans")  # Younes a 22 ans
 
 ```python
 price = 199.995
-print(f"Prix: {price:,.2f} €")  # Prix: 200,00 €
+print(f"Prix: {price:,.2f} €")  # Prix: 200.00 €
 ```
 
 ## Pièges à éviter

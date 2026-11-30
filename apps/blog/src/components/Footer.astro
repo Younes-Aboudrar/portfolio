@@ -2,13 +2,19 @@
 const year = new Date().getFullYear();
 ---
 
-<footer lang="fr" class="border-t border-zinc-200 dark:border-zinc-800 mt-20">
-	<div class="max-w-3xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400">
-		<p>© {year} <a href="https://younes.aboudrar.dev" class="no-underline hover:text-emerald-600 dark:hover:text-emerald-400">Younes Aboudrar</a> — la route vers le million.</p>
-		<div class="flex gap-4 font-mono text-xs">
-			<a href="https://younes.aboudrar.dev" class="no-underline hover:text-emerald-600 dark:hover:text-emerald-400">portfolio</a>
-			<a href="https://abwiki.aboudrar.dev" class="no-underline hover:text-emerald-600 dark:hover:text-emerald-400">wiki</a>
-			<a href="/rss.xml" class="no-underline hover:text-emerald-600 dark:hover:text-emerald-400">rss</a>
+<footer lang="fr" class="border-t-[1.5px] border-ink bg-paper">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-7 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+		<div>
+			<p class="flex items-end gap-3">
+				<span class="nb-label pb-1">Signé</span>
+				<a href="https://younes.aboudrar.dev" class="nb-hand text-pen hover:text-redpen text-2xl leading-tight border-b-[1.5px] border-ink-3 pl-1 pr-6">Y. Aboudrar</a>
+			</p>
+			<p class="mt-3 text-sm text-ink-3">© {year} Younes Aboudrar — la route vers le million.</p>
 		</div>
+		<p class="flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
+			<a href="https://younes.aboudrar.dev" class="nb-link">portfolio</a>
+			<a href="https://abwiki.aboudrar.dev" class="nb-link">wiki</a>
+			<a href="/rss.xml" class="nb-link">rss</a>
+		</p>
 	</div>
 </footer>

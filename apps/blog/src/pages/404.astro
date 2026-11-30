@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Field from '../components/Field.astro';
+---
+
+<BaseLayout title="Page introuvable — ablog" description="Cette page n'existe pas ou a été déplacée.">
+	<Fragment slot="fields">
+		<Field label="Rubrique" value="Page introuvable" wide />
+		<Field label="Carnet n°" value="2" />
+	</Fragment>
+
+	<div class="pt-16 text-center">
+		<h1 class="nb-hand text-8xl leading-none text-pen">404</h1>
+		<p class="nb-hand inline-block mt-4 text-2xl text-redpen -rotate-2">cette page a été arrachée du carnet</p>
+		<p class="mt-10"><a href="/" class="nb-cta nb-sketch bg-card">Retour au journal</a></p>
+	</div>
+</BaseLayout>

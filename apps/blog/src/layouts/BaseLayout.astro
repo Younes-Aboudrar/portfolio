@@ -8,18 +8,21 @@ interface Props {
 	description?: string;
 	withNav?: boolean;
 	lang?: 'fr' | 'en';
+	/** Extra classes for the page-header fields, e.g. a custom column layout. */
+	fieldsClass?: string;
 }
 const {
 	title = 'ablog',
 	description = 'Le blog de Younes Aboudrar — la route vers le million.',
 	withNav = true,
-	lang = 'fr'
+	lang = 'fr',
+	fieldsClass
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang={lang} class="dark">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,7 +42,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 			(() => {
 				let stored;
 				try { stored = localStorage.getItem('theme'); } catch {}
-				const dark = stored ? stored === 'dark' : true;
+				const dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
 				document.documentElement.classList.toggle('dark', dark);
 			})();
 		</script>
@@ -53,8 +56,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 	</head>
 	<body class="min-h-screen flex flex-col">
 		{withNav && <Navbar />}
-		<main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-			<slot />
+		<main class="nb-quad flex-1 w-full pb-16">
+			<div class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6">
+				{Astro.slots.has('fields') && (
+					<dl class:list={['nb-fields', fieldsClass]}>
+						<slot name="fields" />
+					</dl>
+				)}
+				<slot />
+			</div>
 		</main>
 		<Footer />
 	</body>
