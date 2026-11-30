@@ -37,7 +37,7 @@ export default defineConfig({
 			head,
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Younes-Aboudrar' },
-				{ icon: 'x.com', label: 'Blog', href: 'https://blog.aboudrar.dev' }
+				{ icon: 'rss', label: 'Blog', href: 'https://blog.aboudrar.dev' }
 			],
 			components: {
 				Footer: './src/components/Footer.astro'

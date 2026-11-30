@@ -99,7 +99,8 @@ export default {
 		}
 		if (body.website) return reply({ ok: true });
 
-		const name = typeof body.name === 'string' ? body.name.trim() : '';
+		// The name is placed in the email subject, so control characters (line breaks included) become spaces.
+		const name = typeof body.name === 'string' ? body.name.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim() : '';
 		const email = typeof body.email === 'string' ? body.email.trim() : '';
 		const message = typeof body.message === 'string' ? body.message.trim() : '';
 
